@@ -19,6 +19,7 @@ import {
 import helpers from "./helpers/mod.ts";
 import banHandler from "./helpers/isBan.ts";
 import tgServices from "./TgServices/services.ts";
+import igServices from "./IGServices/services.ts";
 import { hydrate, HydrateFlavor } from "hydrate";
 import { parseMode, type ParseModeFlavor } from "parse-mode";
 import {
@@ -49,6 +50,7 @@ bot.api.config.use(parseMode("HTML"));
 bot.use(banHandler)
 bot.use(helpers);
 bot.use(tgServices);
+bot.use(igServices);
 bot.use(admin);
 
 bot.catch((err) => {

@@ -22,7 +22,7 @@ export async function instagramFollowers(
   while (num < 10 || num > 10000) {
     await ctx.reply(
       "*👤 Enter Number Of Followers Required Between* `10` *And* `10000`:\n\n*💰 Your Credits :* `" +
-        String(balance) + " Points`\n*🔐 One Member Costs "+String(rate)+" Points*",
+        String(balance) + " Points`\n*🔐 One Follower Costs "+String(rate)+" Points*",
       {
         parse_mode: "MarkdownV2",
         reply_markup: new Keyboard().text("🔙 Back").resized(),
