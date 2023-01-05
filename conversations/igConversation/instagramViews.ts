@@ -21,7 +21,7 @@ export async function instagramViews(
   const rate = 2;
   while (num < 100 || num > 500000) {
     await ctx.reply(
-      "*👤 Enter Number Of Instagram Views + IGTV + Reels Views Required Between* `100` *And* `500000`:\n\n*💰 Your Credits :* `" +
+      "*👤 Enter Number Of Instagram Views \\+ IGTV \\+ Reels Views Required Between* `100` *And* `500000`:\n\n*💰 Your Credits :* `" +
         String(balance) + " Points`\n*🔐 One View Costs " + String(rate) +
         " Point*",
       {
