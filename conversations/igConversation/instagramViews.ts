@@ -52,18 +52,24 @@ export async function instagramViews(
     "<b>📨 Enter Valid (https://instagram.com/) Post URL To Get Views : </b>",
   );
   const { msg: { text: url } } = await conversation.waitFor("message:text");
-  await ctx.reply(
-    `<b>❓ Are You Sure To Confirm Your Order ?\n\n👁 Views Ordered : </b><code>${num} Views</code><b>\n📨 Post Link : ${url}\n💲 Cost : ${
-      num * rate
-    } Points</b>`,
-    {
-      disable_web_page_preview: true,
-      reply_markup: new Keyboard()
-        .text("✅ Confirm")
-        .text("❌ Cancel").row()
-        .resized(),
-    },
-  );
+  if (url == "🔙 Back") {
+    return await ctx.reply("<b>📭 Main Menu</b>", {
+      reply_markup: myKeyboard,
+    });
+  } else {
+    await ctx.reply(
+      `<b>❓ Are You Sure To Confirm Your Order ?\n\n👁 Views Ordered : </b><code>${num} Views</code><b>\n📨 Post Link : ${url}\n💲 Cost : ${
+        num * rate
+      } Points</b>`,
+      {
+        disable_web_page_preview: true,
+        reply_markup: new Keyboard()
+          .text("✅ Confirm")
+          .text("❌ Cancel").row()
+          .resized(),
+      },
+    );
+  }
   const { msg: { text: confirmation } } = await conversation.waitFor(
     "message:text",
   );

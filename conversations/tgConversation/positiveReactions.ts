@@ -22,7 +22,8 @@ export async function posReactions(
   while (num < 20 || num > 10000) {
     await ctx.reply(
       "*❤️ Enter Number Of Positive Reactions Required Between* `20` *And* `10000`:\n\n*💰 Your Credits :* `" +
-        String(balance) + " Points`\n*🔐 One Reaction Costs "+String(rate)+" Points*",
+        String(balance) + " Points`\n*🔐 One Reaction Costs " + String(rate) +
+        " Points*",
       {
         parse_mode: "MarkdownV2",
         reply_markup: new Keyboard().text("🔙 Back").resized(),
@@ -49,18 +50,24 @@ export async function posReactions(
   }
   await ctx.reply("<b>📨 Enter Valid Post URL To Boost Reactions On : </b>");
   const { msg: { text: url } } = await conversation.waitFor("message:text");
-  await ctx.reply(
-    `<b>❓ Are You Sure To Confirm Your Order ?\n\n❤️ Reactions Ordered : </b><code>${num} Reactions</code><b>\n📨 Post Link : ${url}\n💲 Cost : ${
-      num * rate
-    } Points</b>`,
-    {
-      disable_web_page_preview: true,
-      reply_markup: new Keyboard()
-        .text("✅ Confirm")
-        .text("❌ Cancel").row()
-        .resized(),
-    },
-  );
+  if (url == "🔙 Back") {
+    return await ctx.reply("<b>📭 Main Menu</b>", {
+      reply_markup: myKeyboard,
+    });
+  } else {
+    await ctx.reply(
+      `<b>❓ Are You Sure To Confirm Your Order ?\n\n❤️ Reactions Ordered : </b><code>${num} Reactions</code><b>\n📨 Post Link : ${url}\n💲 Cost : ${
+        num * rate
+      } Points</b>`,
+      {
+        disable_web_page_preview: true,
+        reply_markup: new Keyboard()
+          .text("✅ Confirm")
+          .text("❌ Cancel").row()
+          .resized(),
+      },
+    );
+  }
   const { msg: { text: confirmation } } = await conversation.waitFor(
     "message:text",
   );
@@ -73,9 +80,10 @@ export async function posReactions(
     if (response.order != undefined) {
       await updateBalance(ctx.from.id, -(num * rate));
       await ctx.reply(
-        `<b>✅ Order Confirmed\n\n🔎 Order ID : </b><code>${response.order}</code>`, {
+        `<b>✅ Order Confirmed\n\n🔎 Order ID : </b><code>${response.order}</code>`,
+        {
           reply_markup: myKeyboard,
-        }
+        },
       );
       return await ctx.api.sendMessage(
         `${config.LOGS_USERNAME}`,

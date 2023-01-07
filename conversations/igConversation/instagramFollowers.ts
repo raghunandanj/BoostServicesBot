@@ -18,11 +18,12 @@ export async function instagramFollowers(
   }
   const { balance } = await getUserDetails(ctx.from.id);
   let num = 0;
-  const rate = 120
+  const rate = 120;
   while (num < 10 || num > 10000) {
     await ctx.reply(
       "*👤 Enter Number Of Followers Required Between* `10` *And* `10000`:\n\n*💰 Your Credits :* `" +
-        String(balance) + " Points`\n*🔐 One Follower Costs "+String(rate)+" Points*",
+        String(balance) + " Points`\n*🔐 One Follower Costs " + String(rate) +
+        " Points*",
       {
         parse_mode: "MarkdownV2",
         reply_markup: new Keyboard().text("🔙 Back").resized(),
@@ -51,18 +52,24 @@ export async function instagramFollowers(
     "<b>📨 Enter Valid Instagram Profile URL (https://instagram.com/) To Boost Followers : \n\n⚠️ Must Have A Public Account</b>",
   );
   const { msg: { text: url } } = await conversation.waitFor("message:text");
-  await ctx.reply(
-    `<b>❓ Are You Sure To Confirm Your Order ?\n\n👤 Followers Ordered : </b><code>${num} Followers</code><b>\n📨 Profile Link : ${url}\n💲 Cost : ${
-      num * rate
-    } Points</b>`,
-    {
-      disable_web_page_preview: true,
-      reply_markup: new Keyboard()
-        .text("✅ Confirm")
-        .text("❌ Cancel").row()
-        .resized(),
-    },
-  );
+  if (url == "🔙 Back") {
+    return await ctx.reply("<b>📭 Main Menu</b>", {
+      reply_markup: myKeyboard,
+    });
+  } else {
+    await ctx.reply(
+      `<b>❓ Are You Sure To Confirm Your Order ?\n\n👤 Followers Ordered : </b><code>${num} Followers</code><b>\n📨 Profile Link : ${url}\n💲 Cost : ${
+        num * rate
+      } Points</b>`,
+      {
+        disable_web_page_preview: true,
+        reply_markup: new Keyboard()
+          .text("✅ Confirm")
+          .text("❌ Cancel").row()
+          .resized(),
+      },
+    );
+  }
   const { msg: { text: confirmation } } = await conversation.waitFor(
     "message:text",
   );

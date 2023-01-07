@@ -15,11 +15,12 @@ export async function PostViews(conversation: MyConversation, ctx: MyContext) {
   }
   const { balance } = await getUserDetails(ctx.from.id);
   let num = 0;
-  const rate = 1
+  const rate = 1;
   while (num < 200 || num > 500000) {
     await ctx.reply(
       "*👤 Enter Number Of Views Required Between* `200` *And* `500000`:\n\n*💰 Your Credits :* `" +
-        String(balance) + " Points`\n*🔐 One View Costs "+String(rate)+" Point*",
+        String(balance) + " Points`\n*🔐 One View Costs " + String(rate) +
+        " Point*",
       {
         parse_mode: "MarkdownV2",
         reply_markup: new Keyboard().text("🔙 Back").resized(),
@@ -46,16 +47,24 @@ export async function PostViews(conversation: MyConversation, ctx: MyContext) {
   }
   await ctx.reply("<b>📨 Enter Valid Post URL To Boost Views : </b>");
   const { msg: { text: url } } = await conversation.waitFor("message:text");
-  await ctx.reply(
-    `<b>❓ Are You Sure To Confirm Your Order ?\n\n👁 Views Ordered : </b><code>${num} Views</code><b>\n📨 Post Link : ${url}\n💲 Cost : ${num*rate} Points</b>`,
-    {
-      disable_web_page_preview: true,
-      reply_markup: new Keyboard()
-        .text("✅ Confirm")
-        .text("❌ Cancel").row()
-        .resized(),
-    },
-  );
+  if (url == "🔙 Back") {
+    return await ctx.reply("<b>📭 Main Menu</b>", {
+      reply_markup: myKeyboard,
+    });
+  } else {
+    await ctx.reply(
+      `<b>❓ Are You Sure To Confirm Your Order ?\n\n👁 Views Ordered : </b><code>${num} Views</code><b>\n📨 Post Link : ${url}\n💲 Cost : ${
+        num * rate
+      } Points</b>`,
+      {
+        disable_web_page_preview: true,
+        reply_markup: new Keyboard()
+          .text("✅ Confirm")
+          .text("❌ Cancel").row()
+          .resized(),
+      },
+    );
+  }
   const { msg: { text: confirmation } } = await conversation.waitFor(
     "message:text",
   );
@@ -66,15 +75,18 @@ export async function PostViews(conversation: MyConversation, ctx: MyContext) {
       quantity: num,
     });
     if (response.order != undefined) {
-      await updateBalance(ctx.from.id, -(num*rate));
+      await updateBalance(ctx.from.id, -(num * rate));
       await ctx.reply(
-        `<b>✅ Order Confirmed\n\n🔎 Order ID : </b><code>${response.order}</code>`, {
+        `<b>✅ Order Confirmed\n\n🔎 Order ID : </b><code>${response.order}</code>`,
+        {
           reply_markup: myKeyboard,
-        }
+        },
       );
       return await ctx.api.sendMessage(
         `${config.LOGS_USERNAME}`,
-        `<b>✅ New Order Received\n\n👤 User : <a href='tg://user?id=${ctx.from.id}'>${ctx.from.id}</a>\n🔐 Type : </b><code>👁 Post Views</code>\n<b>👉 Quantity :</b> <code>${num}</code>\n<b>💸 Rate :</b> <code>${rate} Points / View</code>\n<b>💲 Cost :</b> <code>${num*rate} Points</code>\n\n<b>🤖 Keep Using : @${
+        `<b>✅ New Order Received\n\n👤 User : <a href='tg://user?id=${ctx.from.id}'>${ctx.from.id}</a>\n🔐 Type : </b><code>👁 Post Views</code>\n<b>👉 Quantity :</b> <code>${num}</code>\n<b>💸 Rate :</b> <code>${rate} Points / View</code>\n<b>💲 Cost :</b> <code>${
+          num * rate
+        } Points</code>\n\n<b>🤖 Keep Using : @${
           (await ctx.api.getMe()).username
         }</b>`,
         {

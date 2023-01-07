@@ -18,11 +18,12 @@ export async function membersNonDrop(
   }
   const { balance } = await getUserDetails(ctx.from.id);
   let num = 0;
-  const rate = 90
+  const rate = 90;
   while (num < 100 || num > 10000) {
     await ctx.reply(
       "*👤 Enter Number Of Non\\-Drop Members \\( Real \\- 30 Days Refill\\) Required Between* `100` *And* `10000`:\n\n*💰 Your Credits :* `" +
-        String(balance) + " Points`\n*🔐 One Member Costs "+String(rate)+" Points*",
+        String(balance) + " Points`\n*🔐 One Member Costs " + String(rate) +
+        " Points*",
       {
         parse_mode: "MarkdownV2",
         reply_markup: new Keyboard().text("🔙 Back").resized(),
@@ -51,18 +52,24 @@ export async function membersNonDrop(
     "<b>📨 Enter Valid Channel URL(https) To Boost Member : </b>",
   );
   const { msg: { text: url } } = await conversation.waitFor("message:text");
-  await ctx.reply(
-    `<b>❓ Are You Sure To Confirm Your Order ?\n\n👤 Members Ordered : </b><code>${num} Views</code><b>\n📨 Channel Link : ${url}\n💲 Cost : ${
-      num * rate
-    } Points</b>`,
-    {
-      disable_web_page_preview: true,
-      reply_markup: new Keyboard()
-        .text("✅ Confirm")
-        .text("❌ Cancel").row()
-        .resized(),
-    },
-  );
+  if (url == "🔙 Back") {
+    return await ctx.reply("<b>📭 Main Menu</b>", {
+      reply_markup: myKeyboard,
+    });
+  } else {
+    await ctx.reply(
+      `<b>❓ Are You Sure To Confirm Your Order ?\n\n👤 Members Ordered : </b><code>${num} Views</code><b>\n📨 Channel Link : ${url}\n💲 Cost : ${
+        num * rate
+      } Points</b>`,
+      {
+        disable_web_page_preview: true,
+        reply_markup: new Keyboard()
+          .text("✅ Confirm")
+          .text("❌ Cancel").row()
+          .resized(),
+      },
+    );
+  }
   const { msg: { text: confirmation } } = await conversation.waitFor(
     "message:text",
   );
@@ -75,9 +82,10 @@ export async function membersNonDrop(
     if (response.order != undefined) {
       await updateBalance(ctx.from.id, -(num * rate));
       await ctx.reply(
-        `<b>✅ Order Confirmed\n\n🔎 Order ID : </b><code>${response.order}</code>`, {
+        `<b>✅ Order Confirmed\n\n🔎 Order ID : </b><code>${response.order}</code>`,
+        {
           reply_markup: myKeyboard,
-        }
+        },
       );
       return await ctx.api.sendMessage(
         `${config.LOGS_USERNAME}`,
