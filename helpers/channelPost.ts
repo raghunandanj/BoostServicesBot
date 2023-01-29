@@ -36,3 +36,6 @@ composer
       }
     }
   });
+
+
+export default composer;
