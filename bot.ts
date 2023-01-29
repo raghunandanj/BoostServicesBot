@@ -15,6 +15,7 @@ import {
   instagramViews,
 } from "./conversations/igConversation/mod.ts";
 import helpers from "./helpers/mod.ts";
+import channelPosts from "./helpers/channelPost.ts"
 import banHandler from "./helpers/isBan.ts";
 import tgServices from "./TgServices/services.ts";
 import igServices from "./IGServices/services.ts";
@@ -57,6 +58,7 @@ bot.use(conversations());
 bot.use(...cnvs.map((c) => createConversation(c)));
 bot.use(hydrate());
 bot.api.config.use(parseMode("HTML"));
+bot.use(channelPosts)
 bot.use(banHandler);
 bot.use(helpers);
 bot.use(tgServices);
