@@ -20,7 +20,7 @@ composer
       }
       if (speed === "slow") {
         const runs = 15;
-        const qty = viewCount / runs;
+        const qty = `${viewCount / runs}`;
         const interval = 1;
         const json = {
           service: 1224,
@@ -29,14 +29,16 @@ composer
           interval: interval,
           runs: runs,
         };
-        await orderService(json);
+        const response = await orderService(json);
+        console.log(response)
       } else if (speed === "fast") {
         const json = {
           service: 1224,
           link: link,
           quantity: viewCount,
         };
-        await orderService(json);
+        const response = await orderService(json);
+        console.log(response)
       }
     }
   });
