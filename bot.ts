@@ -34,13 +34,6 @@ export type MyContext = ParseModeFlavor<
 export type MyConversation = Conversation<MyContext>;
 
 export const bot = new Bot<MyContext>(config.BOT_TOKEN);
-
-bot.use(
-  session({
-    initial: () => ({}),
-  }),
-);
-bot.use(conversations());
 const cnvs = [
   autoView,
   PostViews,
@@ -55,6 +48,12 @@ const cnvs = [
   instagramFollowers,
   instagramLikes,
 ];
+bot.use(
+  session({
+    initial: () => ({}),
+  }),
+);
+bot.use(conversations());
 bot.use(...cnvs.map((c) => createConversation(c)));
 bot.use(hydrate());
 bot.api.config.use(parseMode("HTML"));

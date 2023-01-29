@@ -9,6 +9,7 @@ serve(async (req: { method: string; url: string|URL; }) => {
     const url = new URL(req.url);
     if (url.pathname.slice(1) === bot.token) {
       try {
+        console.log(req)
         return await handleUpdate(req);
       } catch (err) {
         console.error(err);
