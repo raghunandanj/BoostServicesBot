@@ -68,7 +68,7 @@ export async function autoView(conversation: MyConversation, ctx: MyContext) {
     } else {
       channelID = msg.forward_from_chat.id;
       channelUsername = msg.forward_from_chat.username;
-      const res = await getPermissions(bot, channelID, ctx.from.id);
+      const res = await getPermissions(ctx, channelID, ctx.from.id);
       if (res === null) {
         await ctx.reply(
           "<b>⛔️ Either I am Not An Admin In The Chat Or You Are Not\nAdd Me As Admin And Try Again</b>",
@@ -172,12 +172,12 @@ export async function autoView(conversation: MyConversation, ctx: MyContext) {
 }
 
 export async function getPermissions(
-  bot: Bot<MyContext, Api<RawApi>>,
+  ctx: MyContext,
   chat: number,
   user: number,
 ) {
   try {
-    const stats = await bot.api.getChatMember(chat, user);
+    const stats = await ctx.api.getChatMember(chat, user);
     if (stats.status === "administrator" || stats.status === "creator") {
       return true;
     } else return false;
