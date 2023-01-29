@@ -6,7 +6,8 @@ const composer = new Composer();
 
 composer
   .on("channel_post", async (ctx) => {
-    console.info(ctx.channelPost)
+    console.log("Hi")
+    console.log(ctx)
     const channelID = ctx.channelPost.sender_chat.id;
     const messageID = ctx.channelPost.message_id;
     const data = await autoViewDetails(channelID);
