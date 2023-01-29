@@ -1,4 +1,3 @@
-
 import { InlineKeyboard } from "grammy/mod.ts";
 import { getUserDetails } from "../db.ts";
 import { MyContext } from "../bot.ts";

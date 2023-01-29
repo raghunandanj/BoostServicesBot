@@ -6,9 +6,10 @@ import { Composer } from "grammy/mod.ts";
 
 const composer = new Composer();
 
+composer.use(channelPosts)
 composer.use(cbquery);
 composer.use(start);
 composer.use(menuButtons);
-composer.use(channelPosts)
+
 
 export default composer;
