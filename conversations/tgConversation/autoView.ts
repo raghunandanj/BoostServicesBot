@@ -79,7 +79,7 @@ export async function autoView(conversation: MyConversation, ctx: MyContext) {
     }
   }
   await ctx.reply(
-    "<b>👁 Enter Number Of Views Between ( 100 & 500000 )You Want On Each Post : \n\n💰 1 View = 2 Points</b>",
+    "<b>👁 Enter Number Of Views Between ( 100 & 500000 ) You Want On Each Post : \n\n💰 1 View = 2 Points</b>",
     {
       reply_markup: new Keyboard().text("🔙 Back").resized(),
     },
