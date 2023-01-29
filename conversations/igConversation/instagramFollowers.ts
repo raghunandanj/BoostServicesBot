@@ -56,6 +56,10 @@ export async function instagramFollowers(
     return await ctx.reply("<b>📭 Main Menu</b>", {
       reply_markup: myKeyboard,
     });
+  } else if(!(url.includes("instagram.com"))){
+    return await ctx.reply("<i>❌ Invalid Instagram URL</i>", {
+      reply_markup: myKeyboard,
+    });
   } else {
     await ctx.reply(
       `<b>❓ Are You Sure To Confirm Your Order ?\n\n👤 Followers Ordered : </b><code>${num} Followers</code><b>\n📨 Profile Link : ${url}\n💲 Cost : ${

@@ -56,6 +56,10 @@ export async function instagramLikes(
     return await ctx.reply("<b>📭 Main Menu</b>", {
       reply_markup: myKeyboard,
     });
+  } else if (!(url.includes("instagram.com"))) {
+    return await ctx.reply("<i>❌ Invalid Instagram URL</i>", {
+      reply_markup: myKeyboard,
+    });
   } else {
     await ctx.reply(
       `<b>❓ Are You Sure To Confirm Your Order ?\n\n❤️ Likes Ordered : </b><code>${num} Reactions</code><b>\n📨 Post Link : ${url}\n💲 Cost : ${

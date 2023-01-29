@@ -12,7 +12,8 @@ const myKeyboard = new Keyboard()
 const speedKeyboard = new Keyboard()
   .text("🐌 Slow")
   .text("⚡️ Fast").row()
-  .text("❌ Cancel");
+  .text("❌ Cancel")
+  .resized();
 export async function autoView(conversation: MyConversation, ctx: MyContext) {
   if (!ctx.from) return;
   const { balance } = await getUserDetails(ctx.from.id);
