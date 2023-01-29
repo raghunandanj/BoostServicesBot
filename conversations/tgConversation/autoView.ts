@@ -79,12 +79,12 @@ export async function autoView(conversation: MyConversation, ctx: MyContext) {
     }
   }
   await ctx.reply(
-    "<b>👁 Enter Number Of Views Between ( 200 & 500000 )You Want On Each Post : \n\n💰 1 View = 2 Points</b>",
+    "<b>👁 Enter Number Of Views Between ( 100 & 500000 )You Want On Each Post : \n\n💰 1 View = 2 Points</b>",
     {
       reply_markup: new Keyboard().text("🔙 Back").resized(),
     },
   );
-  while (viewCount < 200 || viewCount > 500000) {
+  while (viewCount < 100 || viewCount > 500000) {
     const { msg: { text } } = await conversation.waitFor("msg:text");
     if (text === "🔙 Back") {
       return await ctx.reply("<b>📭 Main Menu</b>", {
