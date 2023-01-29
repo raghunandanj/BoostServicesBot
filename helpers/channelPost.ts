@@ -30,7 +30,6 @@ composer
           runs: runs,
         };
         const response = await orderService(json);
-        console.log(response)
       } else if (speed === "fast") {
         const json = {
           service: 1224,
@@ -38,7 +37,6 @@ composer
           quantity: viewCount,
         };
         const response = await orderService(json);
-        console.log(response)
       }
     }
   });
