@@ -93,7 +93,7 @@ export async function autoView(conversation: MyConversation, ctx: MyContext) {
     } else if (!isNumber(text)) {
       await ctx.reply("❌ Only Numbers Allowed");
       continue;
-    } else if (balance < (parseInt(text) * costPerView)) {
+    } else if (balance < (postCount * parseInt(text) * costPerView)) {
       return await ctx.reply("<b>❌ Insufficient Balance</b>", {
         reply_markup: myKeyboard,
       });
@@ -103,7 +103,7 @@ export async function autoView(conversation: MyConversation, ctx: MyContext) {
   }
   await ctx.reply(
     `<b>✅ Following is The Information About Your Order\n\n👤 Channel ID : </b><code>${channelID}</code>\n\n<b>📝 Number Of Posts : </b><code>${postCount} Posts</code>\n\n<b>👁 Views Per Post : </b><code>${viewCount} Views</code>\n<b>💰 Total Cost : </b><code>${
-      viewCount * costPerView
+      viewCount * costPerView * postCount
     } Points</code>\n\n<i>⚠️ Choose A Speed Of Views On Posts From Below To Confirm ( To Cancel the order , click on "❌ Cancel")</i>`,
     {
       reply_markup: speedKeyboard,
@@ -136,7 +136,7 @@ export async function autoView(conversation: MyConversation, ctx: MyContext) {
         viewCount,
         "slow",
       );
-      await updateBalance(ctx.from.id, -(viewCount * costPerView));
+      await updateBalance(ctx.from.id, -(viewCount * postCount * costPerView));
       return await ctx.reply("<b>✅ Order Submitted</b>", {
         reply_markup: myKeyboard,
       });
@@ -159,7 +159,7 @@ export async function autoView(conversation: MyConversation, ctx: MyContext) {
         viewCount,
         "fast",
       );
-      await updateBalance(ctx.from.id, -(viewCount * costPerView));
+      await updateBalance(ctx.from.id, -(viewCount * postCount * costPerView));
       return await ctx.reply("<b>✅ Order Submitted</b>", {
         reply_markup: myKeyboard,
       });
