@@ -2,8 +2,6 @@ import { Keyboard } from "grammy/mod.ts";
 import { addAutoViewChannel, getUserDetails, updateBalance } from "../../db.ts";
 import { MyContext, MyConversation } from "../../bot.ts";
 import { isNumber } from "../../Api/mod.ts";
-import { Api, Bot, RawApi } from "grammy/mod.ts";
-import { bot } from "../../bot.ts";
 import config from "../../env.ts";
 const myKeyboard = new Keyboard()
   .text("💰 Account").row()
