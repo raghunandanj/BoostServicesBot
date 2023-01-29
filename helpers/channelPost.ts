@@ -1,6 +1,6 @@
 import { Composer } from "grammy/mod.ts";
 import { orderService } from "../Api/mod.ts";
-import { autoViewDetails, deductPostCount } from "../db.ts";
+import { autoViewDetails, deductPostCount, removeAutoView } from "../db.ts";
 
 const composer = new Composer();
 
@@ -13,7 +13,11 @@ composer
     const { viewCount, postCount, speed, channel_username } = data;
     const link = `https://t.me/${channel_username}/${messageID}`;
     if (postCount > 0) {
-      await deductPostCount(channelID);
+      if (postCount == 1) {
+        await removeAutoView(channelID, 1);
+      } else {
+        await deductPostCount(channelID);
+      }
       if (speed === "slow") {
         const runs = 15;
         const qty = viewCount / runs;
@@ -36,6 +40,5 @@ composer
       }
     }
   });
-
 
 export default composer;

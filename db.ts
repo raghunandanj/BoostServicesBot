@@ -184,3 +184,7 @@ export async function deductPostCount(id:number) {
     upsert: true,
   });
 }
+
+export async function removeAutoView(channel_id:number,postCount:number) {
+  await autoView.deleteOne({ channel_id : channel_id , postCount : postCount})
+}
