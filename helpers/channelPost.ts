@@ -29,14 +29,14 @@ composer
           interval: interval,
           runs: runs,
         };
-        const response = await orderService(json);
+        await orderService(json);
       } else if (speed === "fast") {
         const json = {
           service: 1224,
           link: link,
           quantity: viewCount,
         };
-        const response = await orderService(json);
+        await orderService(json);
       }
     }
   });

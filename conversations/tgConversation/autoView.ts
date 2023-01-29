@@ -1,5 +1,5 @@
 import { Keyboard } from "grammy/mod.ts";
-import { addAutoViewChannel, getUserDetails, updateBalance } from "../../db.ts";
+import { addAutoViewChannel, autoViewDetails, getUserDetails, updateBalance } from "../../db.ts";
 import { MyContext, MyConversation } from "../../bot.ts";
 import { isNumber } from "../../Api/mod.ts";
 import config from "../../env.ts";
@@ -67,6 +67,12 @@ export async function autoView(conversation: MyConversation, ctx: MyContext) {
     } else {
       channelID = msg.forward_from_chat.id;
       channelUsername = msg.forward_from_chat.username;
+      const data = await autoViewDetails(channelID)
+      if(data !== null){
+        return await ctx.reply("<b>❌ An Order Is Already Running On This Channel And Hence Can't Be Added Again</b>\n\n<i>⚠️  To Edit Previous Order Contact <a href='tg://user?id=1117956586'>Administrator</a></i>", {
+            reply_markup: myKeyboard,
+          });
+      }
       const res = await getPermissions(ctx, channelID, ctx.from.id);
       if (res === null) {
         await ctx.reply(
