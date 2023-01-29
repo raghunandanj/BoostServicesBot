@@ -127,7 +127,7 @@ export async function autoView(conversation: MyConversation, ctx: MyContext) {
       await ctx.api.sendMessage(
         config.LOGS_USERNAME,
         `<b>✅ New Order Received\n\n👤 User : <a href='tg://user?id=${ctx.from.id}'>${ctx.from.id}</a>\n📑 Channel Username : @${channelUsername}\n🔐 Type : </b><code>🤖 Auto Views</code>\n<b>👉 Total Posts :</b> <code>${postCount} Posts</code>\n<b>👉 Views Per Post :</b> <code>${viewCount} Views</code>\n<b>💸 Rate :</b> <code>${costPerView} Points / View</code>\n<b>✈️ Speed :</b> <code>Slow</code>\n<b>💲 Cost :</b> <code>${
-          viewCount * costPerView
+          viewCount * costPerView * postCount
         } Points</code>\n\n<b>🤖 Keep Using : @${
           (await ctx.api.getMe()).username
         }</b>`,
@@ -150,7 +150,7 @@ export async function autoView(conversation: MyConversation, ctx: MyContext) {
       await ctx.api.sendMessage(
         config.LOGS_USERNAME,
         `<b>✅ New Order Received\n\n👤 User : <a href='tg://user?id=${ctx.from.id}'>${ctx.from.id}</a>\n📑 Channel Username : @${channelUsername}\n🔐 Type : </b><code>🤖 Auto Views</code>\n<b>👉 Total Posts :</b> <code>${postCount} Posts</code>\n<b>👉 Views Per Post :</b> <code>${viewCount} Views</code>\n<b>💸 Rate :</b> <code>${costPerView} Points / View</code>\n<b>✈️ Speed :</b> <code>Fast</code>\n<b>💲 Cost :</b> <code>${
-          viewCount * costPerView
+          viewCount * costPerView * postCount
         } Points</code>\n\n<b>🤖 Keep Using : @${
           (await ctx.api.getMe()).username
         }</b>`,
