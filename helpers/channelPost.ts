@@ -3,10 +3,9 @@ import { orderService } from "../Api/mod.ts";
 import { autoViewDetails, deductPostCount } from "../db.ts";
 
 const composer = new Composer();
-
+composer.hears("hey",ctx => ctx.reply("Hi"))
 composer
   .on("channel_post", async (ctx) => {
-    console.log("Hi")
     console.log(ctx)
     const channelID = ctx.channelPost.sender_chat.id;
     const messageID = ctx.channelPost.message_id;
