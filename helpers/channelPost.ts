@@ -1,0 +1,38 @@
+import { Composer } from "grammy/mod.ts";
+import { orderService } from "../Api/mod.ts";
+import { autoViewDetails, deductPostCount } from "../db.ts";
+
+const composer = new Composer();
+
+composer
+  .on("channel_post", async (ctx) => {
+    const channelID = ctx.channelPost.sender_chat.id;
+    const messageID = ctx.channelPost.message_id;
+    const data = await autoViewDetails(channelID);
+    if (data === null) return;
+    const { viewCount, postCount, speed, channel_username } = data;
+    const link = `https://t.me/${channel_username}/${messageID}`;
+    if (postCount > 0) {
+      await deductPostCount(channelID);
+      if (speed === "slow") {
+        const runs = 15;
+        const qty = viewCount / runs;
+        const interval = 1;
+        const json = {
+          service: 1224,
+          link: link,
+          quantity: qty,
+          interval: interval,
+          runs: runs,
+        };
+        await orderService(json);
+      } else if (speed === "fast") {
+        const json = {
+          service: 1224,
+          link: link,
+          quantity: viewCount,
+        };
+        await orderService(json);
+      }
+    }
+  });

@@ -1,21 +1,19 @@
 import config from "./env.ts";
 import { Bot, Context, GrammyError, HttpError, session } from "grammy/mod.ts";
 import {
+  autoView,
   members,
   membersNonDrop,
   negReactions,
   posReactions,
   PostViews,
 } from "./conversations/tgConversation/mod.ts";
+import { addBalance, admin, banUser, unbanUser } from "./admin/mod.ts";
 import {
-  admin,
-  addBalance,
-  banUser,
-  unbanUser
-} from "./admin/mod.ts"
-import {
-  instagramViews , instagramFollowers , instagramLikes
-} from "./conversations/igConversation/mod.ts"
+  instagramFollowers,
+  instagramLikes,
+  instagramViews,
+} from "./conversations/igConversation/mod.ts";
 import helpers from "./helpers/mod.ts";
 import banHandler from "./helpers/isBan.ts";
 import tgServices from "./TgServices/services.ts";
@@ -43,11 +41,24 @@ bot.use(
   }),
 );
 bot.use(conversations());
-const cnvs = [PostViews, negReactions, posReactions, members, membersNonDrop , addBalance , banUser , unbanUser , instagramViews , instagramFollowers , instagramLikes];
+const cnvs = [
+  autoView,
+  PostViews,
+  negReactions,
+  posReactions,
+  members,
+  membersNonDrop,
+  addBalance,
+  banUser,
+  unbanUser,
+  instagramViews,
+  instagramFollowers,
+  instagramLikes,
+];
 bot.use(...cnvs.map((c) => createConversation(c)));
 bot.use(hydrate());
 bot.api.config.use(parseMode("HTML"));
-bot.use(banHandler)
+bot.use(banHandler);
 bot.use(helpers);
 bot.use(tgServices);
 bot.use(igServices);
@@ -65,5 +76,5 @@ bot.catch((err) => {
     console.error("Unknown Error :", e);
   }
 });
-await bot.init()
-console.info(`@${bot.botInfo.username} Has Started`)
+await bot.init();
+console.info(`@${bot.botInfo.username} Has Started`);

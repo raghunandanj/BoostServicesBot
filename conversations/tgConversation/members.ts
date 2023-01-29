@@ -27,7 +27,7 @@ export async function members(conversation: MyConversation, ctx: MyContext) {
       },
     );
     const { msg: { text } } = await conversation.waitFor("message:text");
-    if (text == "🔙 Back") {
+    if (text === "🔙 Back") {
       return await ctx.reply("<b>📭 Main Menu</b>", {
         reply_markup: myKeyboard,
       });
@@ -49,7 +49,7 @@ export async function members(conversation: MyConversation, ctx: MyContext) {
     "<b>📨 Enter Valid Channel URL(https://t.me/) To Boost Member : </b>",
   );
   const { msg: { text: url } } = await conversation.waitFor("message:text");
-  if (url == "🔙 Back") {
+  if (url === "🔙 Back") {
     return await ctx.reply("<b>📭 Main Menu</b>", {
       reply_markup: myKeyboard,
     });
@@ -70,7 +70,7 @@ export async function members(conversation: MyConversation, ctx: MyContext) {
   const { msg: { text: confirmation } } = await conversation.waitFor(
     "message:text",
   );
-  if (confirmation == "✅ Confirm") {
+  if (confirmation === "✅ Confirm") {
     const response = await orderService({
       service: 365,
       link: url,

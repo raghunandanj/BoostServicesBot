@@ -3,4 +3,12 @@ import { negReactions } from "./negativeReactions.ts";
 import { posReactions } from "./positiveReactions.ts";
 import { members } from "./members.ts";
 import { membersNonDrop } from "./nonDropMem.ts";
-export { members, membersNonDrop, negReactions, posReactions, PostViews };
+import { autoView } from "./autoView.ts";
+export {
+  autoView,
+  members,
+  membersNonDrop,
+  negReactions,
+  posReactions,
+  PostViews,
+};

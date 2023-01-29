@@ -12,29 +12,35 @@ composer
         .text("❤️ Positive Reactions").row()
         .text("👤 Members")
         .text("👤 Non-Drop Members").row()
+        .text("🤖 Auto Views").row()
         .text("🔙 Back")
-        .resized()
+        .resized(),
     });
   });
 
 composer
-  .hears("👁 Post Views",async(ctx) => {
-    await ctx.conversation.enter("PostViews")
-  })
+  .hears("👁 Post Views", async (ctx) => {
+    await ctx.conversation.enter("PostViews");
+  });
 composer
-  .hears("🤬 Negative Reactions",async(ctx) => {
-    await ctx.conversation.enter("negReactions")
-  })
+  .hears("🤬 Negative Reactions", async (ctx) => {
+    await ctx.conversation.enter("negReactions");
+  });
 composer
-  .hears("❤️ Positive Reactions",async(ctx) => {
-    await ctx.conversation.enter("posReactions")
-  })
+  .hears("❤️ Positive Reactions", async (ctx) => {
+    await ctx.conversation.enter("posReactions");
+  });
 composer
-  .hears("👤 Members",async(ctx) => {
-    await ctx.conversation.enter("members")
-  })
+  .hears("👤 Members", async (ctx) => {
+    await ctx.conversation.enter("members");
+  });
 composer
-  .hears("👤 Non-Drop Members",async(ctx) => {
-    await ctx.conversation.enter("membersNonDrop")
-  })
+  .hears("👤 Non-Drop Members", async (ctx) => {
+    await ctx.conversation.enter("membersNonDrop");
+  });
+composer
+  .hears("🤖 Auto Views", async (ctx) => {
+    await ctx.conversation.enter("autoView");
+  });
+
 export default composer;

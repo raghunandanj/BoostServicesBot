@@ -21,9 +21,19 @@ interface UserSchema {
   ban: boolean;
 }
 
+interface viewSchema {
+  _id: ObjectId;
+  channel_id: number;
+  channel_username: string | undefined;
+  postCount: number;
+  viewCount: number;
+  speed: string;
+}
+
 const db = client.database(config.BOT_USERNAME);
 
 const users = db.collection<UserSchema>("USERS");
+const autoView = db.collection<viewSchema>("autoView");
 
 export async function newUser(chatID: number) {
   const data = await users.findOne({ userID: chatID });
@@ -75,7 +85,7 @@ export async function updateDeposit(chatID: number, deposit: string) {
   );
 }
 
-export async function updateBan(chatID: number,status : boolean) {
+export async function updateBan(chatID: number, status: boolean) {
   const data = await users.findOne({ userID: chatID });
   if (!data) {
     await users.insertOne({
@@ -101,8 +111,8 @@ export async function getUserDetails(chatID: number) {
   return data[0] ?? null;
 }
 
-export async function countUsers(){
-  const count = await users.countDocuments( {userID: { $ne: 0 } });
+export async function countUsers() {
+  const count = await users.countDocuments({ userID: { $ne: 0 } });
   return count;
 }
 
@@ -138,11 +148,39 @@ export async function canClaimBonus(chatID: number) {
     duration_in_hours = (new Date().getTime() - bonus.getTime()) / 1000 / 60 /
       60;
   }
-  if (duration_in_hours >= 24){ 
+  if (duration_in_hours >= 24) {
     await users.updateOne({ userID: chatID }, { $set: { bonus: new Date() } }, {
       upsert: true,
     });
-    return true 
-  }
-  else return false;
+    return true;
+  } else return false;
+}
+
+export async function addAutoViewChannel(
+  id: number,
+  username : string | undefined,
+  postCount: number,
+  viewCount: number,
+  speed: string,
+) {
+  const data = await autoView.findOne({ channel_id: id });
+  if (data) return;
+  await autoView.insertOne({
+    channel_id: id,
+    channel_username: username, 
+    postCount: postCount,
+    viewCount: viewCount,
+    speed: speed,
+  });
+}
+
+export async function autoViewDetails(id: number) {
+  const data = await autoView.find({ channel_id: id }).toArray();
+  return data[0] ?? null;
+}
+
+export async function deductPostCount(id:number) {
+  await autoView.updateOne({ channel_id: id }, { $inc: { postCount: -1 } }, {
+    upsert: true,
+  });
 }
