@@ -25,7 +25,7 @@ composer
         const json = {
           service: 1224,
           link: link,
-          quantity: qty,
+          quantity: `${parseInt(qty)}`,
           interval: interval,
           runs: runs,
         };
