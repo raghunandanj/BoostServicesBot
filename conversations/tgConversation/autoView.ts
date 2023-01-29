@@ -104,7 +104,7 @@ export async function autoView(conversation: MyConversation, ctx: MyContext) {
   await ctx.reply(
     `<b>✅ Following is The Information About Your Order\n\n👤 Channel ID : </b><code>${channelID}</code>\n\n<b>📝 Number Of Posts : </b><code>${postCount} Posts</code>\n\n<b>👁 Views Per Post : </b><code>${viewCount} Views</code>\n<b>💰 Total Cost : </b><code>${
       viewCount * costPerView
-    } Points</code>\n\n<i>⚠️ Choose A Speed Of Views On Posts From Below To Confirm \\( To Cancel the order , click on "❌ Cancel")</i>`,
+    } Points</code>\n\n<i>⚠️ Choose A Speed Of Views On Posts From Below To Confirm ( To Cancel the order , click on "❌ Cancel")</i>`,
     {
       reply_markup: speedKeyboard,
     },
