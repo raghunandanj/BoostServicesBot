@@ -50,7 +50,7 @@ export async function autoView(conversation: MyConversation, ctx: MyContext) {
         reply_markup: new Keyboard().text("🔙 Back").resized(),
       },
     );
-    const { msg } = await conversation.waitFor("msg:text");
+    const { msg } = await conversation.waitFor("msg");
     if (msg.text === "🔙 Back") {
       return await ctx.reply("<b>📭 Main Menu</b>", {
         reply_markup: myKeyboard,
@@ -86,7 +86,7 @@ export async function autoView(conversation: MyConversation, ctx: MyContext) {
     },
   );
   while (viewCount < 200 || viewCount > 500000) {
-    const { msg: { text } } = await conversation.waitFor(["msg","msg:text"]);
+    const { msg: { text } } = await conversation.waitFor("msg:text");
     if (text === "🔙 Back") {
       return await ctx.reply("<b>📭 Main Menu</b>", {
         reply_markup: myKeyboard,
