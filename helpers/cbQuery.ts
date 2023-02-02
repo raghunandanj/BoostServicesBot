@@ -11,6 +11,19 @@ const myKeyboard = new Keyboard()
 const composer = new Composer<MyContext>();
 composer
   .chatType("private")
+  .callbackQuery("PaytmDeposit", async (ctx) => {
+    console.info("Here")
+    await ctx.deleteMessage()
+    await ctx.conversation.enter("paytmDeposit");
+  });
+composer
+  .chatType("private")
+  .callbackQuery("UPIDeposit", async (ctx) => {
+    await ctx.deleteMessage()
+    await ctx.conversation.enter("upiDeposit");
+  }); 
+composer
+  .chatType("private")
   .callbackQuery("mainmenu", async (ctx) => {
     await ctx.deleteMessage();
     await ctx.reply("<b>📭 Main Menu</b>", {
@@ -101,19 +114,6 @@ composer
           .text("◀️ Return", "return"),
       },
     );
-  });
-composer
-  .chatType("private")
-  .callbackQuery("PaytmDeposit", async (ctx) => {
-    console.info("Here")
-    await ctx.deleteMessage()
-    await ctx.conversation.enter("paytmDeposit");
-  });
-composer
-  .chatType("private")
-  .callbackQuery("UPIDeposit", async (ctx) => {
-    await ctx.deleteMessage()
-    await ctx.conversation.enter("upiDeposit");
   });
 composer
   .chatType("private")

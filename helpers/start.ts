@@ -1,7 +1,8 @@
 import { Composer, InlineKeyboard } from "grammy/mod.ts";
+import { MyContext } from "../bot.ts";
 import { newUser } from "../db.ts";
 
-const composer = new Composer();
+const composer = new Composer<MyContext>();
 
 composer
   .chatType("private")

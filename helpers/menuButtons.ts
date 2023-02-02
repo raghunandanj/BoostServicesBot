@@ -1,6 +1,7 @@
 import { Composer, InlineKeyboard, Keyboard } from "grammy/mod.ts";
+import { MyContext } from "../bot.ts";
 import { canClaimBonus, getUserDetails, updateBalance } from "../db.ts";
-const composer = new Composer();
+const composer = new Composer<MyContext>();
 const myKeyboard = new Keyboard()
   .text("💰 Account").row()
   .text("➕ Deposit")
