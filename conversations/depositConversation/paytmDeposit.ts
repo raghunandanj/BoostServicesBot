@@ -14,7 +14,7 @@ export async function paytmDeposit(
   if (!ctx.from) return;
   console.info("Entered")
   const rate = 2000; // 1 Rupees = 2000 Coins
-  await ctx.replyWithPhoto(new InputFile("/conversations/depositConversation/myQR.png"), {
+  await ctx.replyWithPhoto(new InputFile(await Deno.readFile("./myQR.jpg")), {
     caption:
       "<b>⌛️ Pay Your Amount To The Above QR Code And Submit The Order ID Below\n\n</b><i>⚠️ Note : Amount Less Than 8₹ Will Be Ignored</i>",
     reply_markup: new Keyboard()
