@@ -105,6 +105,7 @@ composer
 composer
   .chatType("private")
   .callbackQuery("PaytmDeposit", async (ctx) => {
+    console.info("Here")
     await ctx.deleteMessage()
     await ctx.conversation.enter("paytmDeposit");
   });
