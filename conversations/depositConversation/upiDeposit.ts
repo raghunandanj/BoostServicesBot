@@ -45,7 +45,7 @@ export async function upiDeposit(
     number = num;
   }
   await ctx.reply(
-    "<b>💸 Enter Amount You Want To Deposit : </b><i>⚠️ Note : Amount Must Be Greator Than 8₹</i>",
+    "<b>💸 Enter Amount You Want To Deposit : </b>\n\n<i>⚠️ Note : Amount Must Be Greator Than 8₹</i>",
     {
       reply_markup: new Keyboard().text("🔙 Back").resized(),
     },
