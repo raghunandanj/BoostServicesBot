@@ -37,7 +37,7 @@ export async function upiDeposit(
     return await ctx.reply("<b>📭 Main Menu</b>", {
       reply_markup: myKeyboard,
     });
-  } else if (!(new RegExp(/^[6-9]\d{9}$/g).test(number))) {
+  } else if (!(text.length == 10)) {
     return await ctx.reply("<i>❌ Invalid Mobile Number</i>", {
       reply_markup: myKeyboard,
     });
