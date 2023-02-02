@@ -9,8 +9,7 @@ const myKeyboard = new Keyboard()
   .text("🎁 Bonus").row()
   .resized();
 export async function paytmDeposit(
-  ctx: MyContext,
-  conversation: MyConversation,
+  conversation: MyConversation, ctx: MyContext
 ) {
   if (!ctx.from) return;
   const rate = 2000; // 1 Rupees = 2000 Coins
@@ -47,7 +46,9 @@ export async function paytmDeposit(
         reply_markup: myKeyboard,
       });
     } else {
-      await ctx.reply(
+      await newDeposit(text)
+      await updateBalance(ctx.from.id, json["TXNAMOUNT"] * rate);
+      return await ctx.reply(
         `<b>✅ Your Deposit Was Success\n\n👉 Amount : </b><code>${
           json["TXNAMOUNT"]
         }₹</code>\n<b>👉 Balance Added : </b><code>${
@@ -57,8 +58,6 @@ export async function paytmDeposit(
           reply_markup: myKeyboard,
         },
       );
-      await newDeposit(text)
-      return await updateBalance(ctx.from.id, json["TXNAMOUNT"] * rate);
     }
   }
 }

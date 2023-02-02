@@ -8,8 +8,7 @@ const myKeyboard = new Keyboard()
   .text("🎁 Bonus").row()
   .resized();
 export async function upiDeposit(
-  ctx: MyContext,
-  conversation: MyConversation,
+  conversation: MyConversation, ctx: MyContext
 ) {
   if (!ctx.from) return;
   let email = "";

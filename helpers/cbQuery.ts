@@ -163,4 +163,4 @@ async function orderStatus(orderID: string) {
   const response = await fetch(url, { method: "GET" });
   return await response.json();
 }
-export default privateComposer;
+export default composer;

@@ -8,6 +8,7 @@ import {
   posReactions,
   PostViews,
 } from "./conversations/tgConversation/mod.ts";
+import { paytmDeposit , upiDeposit } from "./conversations/depositConversation/mod.ts";
 import { addBalance, admin, banUser, unbanUser } from "./admin/mod.ts";
 import {
   instagramFollowers,
@@ -48,6 +49,8 @@ const cnvs = [
   instagramViews,
   instagramFollowers,
   instagramLikes,
+  paytmDeposit,
+  upiDeposit,
 ];
 bot.use(
   session({
