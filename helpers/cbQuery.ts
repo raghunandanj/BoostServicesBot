@@ -1,5 +1,6 @@
 import { Composer, InlineKeyboard, Keyboard } from "grammy/mod.ts";
 import { getUserDetails, updateBalance, updateDeposit } from "../db.ts";
+import { MyContext } from "../bot.ts";
 import config from "../env.ts";
 const myKeyboard = new Keyboard()
   .text("💰 Account").row()
@@ -7,7 +8,7 @@ const myKeyboard = new Keyboard()
   .text("💳 Services").row()
   .text("🎁 Bonus").row()
   .resized();
-const composer = new Composer();
+const composer = new Composer<MyContext>();
 composer
   .chatType("private")
   .callbackQuery("mainmenu", async (ctx) => {
@@ -100,6 +101,12 @@ composer
           .text("◀️ Return", "return"),
       },
     );
+  });
+composer
+  .chatType("private")
+  .callbackQuery("PaytmDeposit", async (ctx) => {
+    console.log("Entering")
+    await ctx.conversation.enter("paytmDeposit");
   });
 composer
   .chatType("private")
