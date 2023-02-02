@@ -105,8 +105,14 @@ composer
 composer
   .chatType("private")
   .callbackQuery("PaytmDeposit", async (ctx) => {
-    console.log("Entering")
+    console.log("Entering");
     await ctx.conversation.enter("paytmDeposit");
+  });
+composer
+  .chatType("private")
+  .callbackQuery("UPIDeposit", async (ctx) => {
+    console.log("Entering");
+    await ctx.conversation.enter("upiDeposit");
   });
 composer
   .chatType("private")
