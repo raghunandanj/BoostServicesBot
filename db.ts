@@ -30,10 +30,16 @@ interface viewSchema {
   speed: string;
 }
 
+interface depositSchema {
+  _id: ObjectId;
+  orderID: string;
+}
+
 const db = client.database(config.BOT_USERNAME);
 
 const users = db.collection<UserSchema>("USERS");
 const autoView = db.collection<viewSchema>("autoView");
+const deposit = db.collection<depositSchema>("Deposits");
 
 export async function newUser(chatID: number) {
   const data = await users.findOne({ userID: chatID });
@@ -158,7 +164,7 @@ export async function canClaimBonus(chatID: number) {
 
 export async function addAutoViewChannel(
   id: number,
-  username : string | undefined,
+  username: string | undefined,
   postCount: number,
   viewCount: number,
   speed: string,
@@ -167,7 +173,7 @@ export async function addAutoViewChannel(
   if (data) return;
   await autoView.insertOne({
     channel_id: id,
-    channel_username: username, 
+    channel_username: username,
     postCount: postCount,
     viewCount: viewCount,
     speed: speed,
@@ -179,12 +185,22 @@ export async function autoViewDetails(id: number) {
   return data[0] ?? null;
 }
 
-export async function deductPostCount(id:number) {
+export async function deductPostCount(id: number) {
   await autoView.updateOne({ channel_id: id }, { $inc: { postCount: -1 } }, {
     upsert: true,
   });
 }
 
-export async function removeAutoView(channel_id:number,postCount:number) {
-  await autoView.deleteOne({ channel_id : channel_id , postCount : postCount})
+export async function removeAutoView(channel_id: number, postCount: number) {
+  await autoView.deleteOne({ channel_id: channel_id, postCount: postCount });
+}
+
+export async function newDeposit(orderID: string) {
+  await deposit.insertOne({ orderID: orderID });
+}
+
+export async function isValidDeposit(orderID: string) {
+  const data = await deposit.findOne({ orderID: orderID });
+  if (data) return false;
+  else return true;
 }

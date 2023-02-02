@@ -17,7 +17,14 @@ composer
         .resized(),
     });
   });
-
+composer
+  .callbackQuery("PaytmDeposit", async (ctx) => {
+    await ctx.conversation.enter("paytmDeposit");
+  });
+composer
+  .callbackQuery("UPIDeposit", async (ctx) => {
+    await ctx.conversation.enter("upiDeposit");
+  });
 composer
   .hears("👁 Post Views", async (ctx) => {
     await ctx.conversation.enter("PostViews");

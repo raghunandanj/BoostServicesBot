@@ -1,10 +1,16 @@
 import { Composer, InlineKeyboard, Keyboard } from "grammy/mod.ts";
 import { getUserDetails, updateBalance, updateDeposit } from "../db.ts";
-import config from "../env.ts"
+import config from "../env.ts";
+const myKeyboard = new Keyboard()
+  .text("💰 Account").row()
+  .text("➕ Deposit")
+  .text("💳 Services").row()
+  .text("🎁 Bonus").row()
+  .resized();
 const composer = new Composer();
-
-composer
-  .chatType("private")
+const privateComposer = composer
+  .chatType("private");
+privateComposer
   .callbackQuery("mainmenu", async (ctx) => {
     await ctx.deleteMessage();
     await ctx.reply("<b>📭 Main Menu</b>", {
@@ -16,8 +22,7 @@ composer
         .resized(),
     });
   });
-composer
-  .chatType("private")
+privateComposer
   .callbackQuery("usage-help", async (ctx) => {
     await ctx.editMessageText(
       "<b>Here Is The Description Of Bot Commands\n\n</b><code>💰 Account</code> - <b>Get Your Account Info And Balance</b>\n<code>➕ Deposit</code> - <b>Deposit Money To Your Account</b>\n<code>💳 Services</code> - <b>Get All Active Social Media Boosting Services</b>\n<code>🎁 Bonus</code> - <b>Get Daily Free Points\n\nClick On '📭 Menu' Button To Get All Bot Commands As A Menu</b>",
@@ -28,8 +33,7 @@ composer
       },
     );
   });
-composer
-  .chatType("private")
+privateComposer
   .callbackQuery("cancelUsageHelp", async (ctx) => {
     await ctx.editMessageText(
       "<b>Hey User \\! Welcome To Our Bot\n\nGet Help From The Buttons Below</b>",
@@ -41,8 +45,7 @@ composer
       },
     );
   });
-composer
-  .chatType("private")
+privateComposer
   .callbackQuery(/Deposit(.*)/, async (ctx) => {
     const data = ctx.match?.[1].split(" ");
     const tgID = data[1];
@@ -61,7 +64,9 @@ composer
     );
     await ctx.api.sendMessage(
       `${config.LOGS_USERNAME}`,
-      `<b>✅ New Deposit Confirmed\n\n👤 User : <a href='tg://user?id=${tgID}'>${tgID}</a>\n👉 Amount :</b> <code>${parseInt(data[2])}₹</code>\n<b>💸 Points Credited :</b> <code>${toAdd} Points</code>\n\n<b>🤖 Keep Using : @${
+      `<b>✅ New Deposit Confirmed\n\n👤 User : <a href='tg://user?id=${tgID}'>${tgID}</a>\n👉 Amount :</b> <code>${
+        parseInt(data[2])
+      }₹</code>\n<b>💸 Points Credited :</b> <code>${toAdd} Points</code>\n\n<b>🤖 Keep Using : @${
         (await ctx.api.getMe()).username
       }</b>`,
       {
@@ -69,8 +74,9 @@ composer
       },
     );
   });
-composer
-  .chatType("private")
+// Paytm & UPI Deposit In TgServices/services.ts
+
+privateComposer
   .callbackQuery(/Address_(.*)/, async (ctx) => {
     const currency = ctx.match?.[1];
     const fromID = ctx.update.callback_query.from.id;
@@ -92,8 +98,23 @@ composer
       },
     );
   });
-composer
-  .chatType("private")
+privateComposer
+  .callbackQuery(/order_(.*)/, async (ctx) => {
+    const rate = 2000
+    const orderID = ctx.match?.[1];
+    const amount = ctx.match?.[2];
+    const data = await orderStatus(orderID)
+    if(data["status"] == "paid"){
+      await ctx.deleteMessage()
+      await updateBalance(ctx.callbackQuery.from.id,parseInt(amount)*rate)
+      await ctx.reply(`<b>✅ Deposit Was Successfull\n\n👉 Points Added : </b><code>${parseInt(amount)*rate}</code>`,{
+        reply_markup : myKeyboard
+      })
+    } else {
+      await ctx.reply("<b>❌ Deposit Not Found</b>")
+    }
+  });
+privateComposer
   .callbackQuery("Others", async (ctx) => {
     await ctx.reply(
       "<i>⚠️ To Deposit With Paytm OR Any Other Supported Method , Please Contact Our Administrator Using Button Below 👇</i>",
@@ -103,8 +124,7 @@ composer
       },
     );
   });
-composer
-  .chatType("private")
+privateComposer
   .callbackQuery("depositHistory", async (ctx) => {
     const { lastDeposit } = await getUserDetails(ctx.from.id);
     let text;
@@ -118,8 +138,7 @@ composer
         .text("◀️ Return", "return"),
     });
   });
-composer
-  .chatType("private")
+privateComposer
   .callbackQuery("return", async (ctx) => {
     await ctx.editMessageText(
       "<b>⚠️ Your Deposit Fund Can Only Be Used To Buy Services And Is Not Withdrawable\n💰 Rate : 1₹ / 0.012$ = 2000 Points\n\n</b><i>👇 Choose a method from below to deposit :</i>",
@@ -130,9 +149,18 @@ composer
           .text("ETH", "Address_ETH")
           .text("DOGE", "Address_DOGE")
           .text("BCH", "Address_BCH").row()
+          .text("Paytm", "PaytmDeposit")
+          .text("UPI", "UPIDeposit").row()
           .text("Other Methods", "Others")
           .text("📥 History", "depositHistory"),
       },
     );
   });
-export default composer;
+
+async function orderStatus(orderID: string) {
+  const url =
+    `https://earnfastpayments.com/accept-payment/gate/status?orderid=${orderID}&secretkey=YV6V6SYTH`;
+  const response = await fetch(url, { method: "GET" });
+  return await response.json();
+}
+export default privateComposer;
