@@ -12,6 +12,7 @@ export async function paytmDeposit(
   conversation: MyConversation, ctx: MyContext
 ) {
   if (!ctx.from) return;
+  console.log("Entered")
   const rate = 2000; // 1 Rupees = 2000 Coins
   await ctx.replyWithPhoto(new InputFile("../../myQR.jpg"), {
     caption:
