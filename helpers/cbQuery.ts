@@ -8,9 +8,8 @@ const myKeyboard = new Keyboard()
   .text("🎁 Bonus").row()
   .resized();
 const composer = new Composer();
-const privateComposer = composer
-  .chatType("private");
-privateComposer
+composer
+  .chatType("private")
   .callbackQuery("mainmenu", async (ctx) => {
     await ctx.deleteMessage();
     await ctx.reply("<b>📭 Main Menu</b>", {
@@ -22,7 +21,8 @@ privateComposer
         .resized(),
     });
   });
-privateComposer
+composer
+  .chatType("private")
   .callbackQuery("usage-help", async (ctx) => {
     await ctx.editMessageText(
       "<b>Here Is The Description Of Bot Commands\n\n</b><code>💰 Account</code> - <b>Get Your Account Info And Balance</b>\n<code>➕ Deposit</code> - <b>Deposit Money To Your Account</b>\n<code>💳 Services</code> - <b>Get All Active Social Media Boosting Services</b>\n<code>🎁 Bonus</code> - <b>Get Daily Free Points\n\nClick On '📭 Menu' Button To Get All Bot Commands As A Menu</b>",
@@ -33,7 +33,8 @@ privateComposer
       },
     );
   });
-privateComposer
+composer
+  .chatType("private")
   .callbackQuery("cancelUsageHelp", async (ctx) => {
     await ctx.editMessageText(
       "<b>Hey User \\! Welcome To Our Bot\n\nGet Help From The Buttons Below</b>",
@@ -45,7 +46,8 @@ privateComposer
       },
     );
   });
-privateComposer
+composer
+  .chatType("private")
   .callbackQuery(/Deposit(.*)/, async (ctx) => {
     const data = ctx.match?.[1].split(" ");
     const tgID = data[1];
@@ -76,7 +78,8 @@ privateComposer
   });
 // Paytm & UPI Deposit In TgServices/services.ts
 
-privateComposer
+composer
+  .chatType("private")
   .callbackQuery(/Address_(.*)/, async (ctx) => {
     const currency = ctx.match?.[1];
     const fromID = ctx.update.callback_query.from.id;
@@ -98,23 +101,30 @@ privateComposer
       },
     );
   });
-privateComposer
+composer
+  .chatType("private")
   .callbackQuery(/order_(.*)/, async (ctx) => {
-    const rate = 2000
+    const rate = 2000;
     const orderID = ctx.match?.[1];
     const amount = ctx.match?.[2];
-    const data = await orderStatus(orderID)
-    if(data["status"] == "paid"){
-      await ctx.deleteMessage()
-      await updateBalance(ctx.callbackQuery.from.id,parseInt(amount)*rate)
-      await ctx.reply(`<b>✅ Deposit Was Successfull\n\n👉 Points Added : </b><code>${parseInt(amount)*rate}</code>`,{
-        reply_markup : myKeyboard
-      })
+    const data = await orderStatus(orderID);
+    if (data["status"] == "paid") {
+      await ctx.deleteMessage();
+      await updateBalance(ctx.callbackQuery.from.id, parseInt(amount) * rate);
+      await ctx.reply(
+        `<b>✅ Deposit Was Successfull\n\n👉 Points Added : </b><code>${
+          parseInt(amount) * rate
+        }</code>`,
+        {
+          reply_markup: myKeyboard,
+        },
+      );
     } else {
-      await ctx.reply("<b>❌ Deposit Not Found</b>")
+      await ctx.reply("<b>❌ Deposit Not Found</b>");
     }
   });
-privateComposer
+composer
+  .chatType("private")
   .callbackQuery("Others", async (ctx) => {
     await ctx.reply(
       "<i>⚠️ To Deposit With Paytm OR Any Other Supported Method , Please Contact Our Administrator Using Button Below 👇</i>",
@@ -124,7 +134,8 @@ privateComposer
       },
     );
   });
-privateComposer
+composer
+  .chatType("private")
   .callbackQuery("depositHistory", async (ctx) => {
     const { lastDeposit } = await getUserDetails(ctx.from.id);
     let text;
@@ -138,7 +149,8 @@ privateComposer
         .text("◀️ Return", "return"),
     });
   });
-privateComposer
+composer
+  .chatType("private")
   .callbackQuery("return", async (ctx) => {
     await ctx.editMessageText(
       "<b>⚠️ Your Deposit Fund Can Only Be Used To Buy Services And Is Not Withdrawable\n💰 Rate : 1₹ / 0.012$ = 2000 Points\n\n</b><i>👇 Choose a method from below to deposit :</i>",
