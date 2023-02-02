@@ -1,5 +1,5 @@
 import { InputFile, Keyboard } from "grammy/mod.ts";
-import { isValidDeposit, newDeposit, updateBalance } from "../../db.ts";
+import { isValidDeposit, newDeposit, updateBalance, updateDeposit } from "../../db.ts";
 import { MyContext, MyConversation } from "../../bot.ts";
 import { isNumber } from "../../Api/mod.ts";
 const myKeyboard = new Keyboard()
@@ -20,7 +20,7 @@ export async function paytmDeposit(
     reply_markup: new Keyboard()
       .text("🔙 Back").resized(),
   });
-  const { message: { text } } = await conversation.waitFor("message:text");
+  const { message: { text , from} } = await conversation.waitFor("message:text");
   if (text == "🔙 Back") {
     return await ctx.reply("<b>📭 Main Menu</b>", {
       reply_markup: myKeyboard,
@@ -42,13 +42,14 @@ export async function paytmDeposit(
           reply_markup: myKeyboard,
         },
       );
-    } else if(! isValidDeposit(text)){
+    } else if(!await isValidDeposit(text)){
       return await ctx.reply("<i>❌ Invalid / Already Used Order ID</i>", {
         reply_markup: myKeyboard,
       });
     } else {
       await newDeposit(text)
       await updateBalance(ctx.from.id, json["TXNAMOUNT"] * rate);
+      await updateDeposit(from.id,`${json["TXNAMOUNT"] * rate} Points On ${new Date().getDate()}`)
       return await ctx.reply(
         `<b>✅ Your Deposit Was Success\n\n👉 Amount : </b><code>${
           json["TXNAMOUNT"]

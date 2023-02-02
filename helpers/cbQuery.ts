@@ -125,6 +125,7 @@ composer
     if (data["status"] == "paid") {
       await ctx.deleteMessage();
       await updateBalance(ctx.callbackQuery.from.id, parseInt(amount) * rate);
+      await updateDeposit(ctx.callbackQuery.from.id,`${parseInt(amount) * rate} Points On ${new Date().getDate()}`)
       await ctx.reply(
         `<b>✅ Deposit Was Successfull\n\n👉 Points Added : </b><code>${
           parseInt(amount) * rate

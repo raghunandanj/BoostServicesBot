@@ -201,6 +201,6 @@ export async function newDeposit(orderID: string) {
 
 export async function isValidDeposit(orderID: string) {
   const data = await deposit.findOne({ orderID: orderID });
-  if (data) return false;
-  else return true;
+  if (!data) return true;
+  else return false;
 }
