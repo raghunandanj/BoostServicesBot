@@ -120,6 +120,7 @@ composer
   .callbackQuery(/order_(.*)/, async (ctx) => {
     const rate = 2000;
     const orderID = ctx.match?.[1];
+    console.info(ctx.match)
     const amount = ctx.match?.[2];
     const data = await orderStatus(orderID);
     if (data["status"] == "Paid") {
