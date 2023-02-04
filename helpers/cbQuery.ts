@@ -122,7 +122,7 @@ composer
     const orderID = ctx.match?.[1];
     const amount = ctx.match?.[2];
     const data = await orderStatus(orderID);
-    if (data["status"] == "paid") {
+    if (data["status"] == "Paid") {
       await ctx.deleteMessage();
       await updateBalance(ctx.callbackQuery.from.id, parseInt(amount) * rate);
       await updateDeposit(ctx.callbackQuery.from.id,`${parseInt(amount) * rate} Points On ${new Date().getDate()}`)
