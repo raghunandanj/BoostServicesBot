@@ -63,7 +63,7 @@ export async function paytmDeposit(
       );
       return await ctx.api.sendMessage(config.LOGS_USERNAME,`<b>✅ New Deposit Recieved ( Paytm )\n\n👤 User : <a href='tg://user?id=${from.id}'>${from.id}</a>\n👉 Points Added : </b><code>${
         parseInt(json["TXNAMOUNT"]) * rate
-      }</code><b>🤑 Amount : </b><code>${json["TXNAMOUNT"]}₹</code>`)
+      }</code>\n<b>🤑 Amount : </b><code>${json["TXNAMOUNT"]}₹</code>`)
     }
   }
 }

@@ -140,7 +140,7 @@ composer
       );
       await ctx.api.sendMessage(config.LOGS_USERNAME,`<b>✅ New Deposit Recieved ( UPI )\n\n👤 User : <a href='tg://user?id=${user}'>${user}</a>\n👉 Points Added : </b><code>${
         parseInt(amount) * rate
-      }</code><b>🤑 Amount : </b><code>${amount}₹</code>`)
+      }</code>\n<b>🤑 Amount : </b><code>${amount}₹</code>`)
       } else {
         await ctx.reply("<b>❌ Deposit Not Found / Already Redeemed</b>");
       }
