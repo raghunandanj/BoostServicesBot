@@ -2,6 +2,7 @@ import { InputFile, Keyboard } from "grammy/mod.ts";
 import { isValidDeposit, newDeposit, updateBalance, updateDeposit } from "../../db.ts";
 import { MyContext, MyConversation } from "../../bot.ts";
 import { isNumber } from "../../Api/mod.ts";
+import config from "../../env.ts";
 const myKeyboard = new Keyboard()
   .text("💰 Account").row()
   .text("➕ Deposit")
@@ -48,9 +49,9 @@ export async function paytmDeposit(
       });
     } else {
       await newDeposit(text)
-      await updateBalance(ctx.from.id, json["TXNAMOUNT"] * rate);
+      await updateBalance(from.id, json["TXNAMOUNT"] * rate);
       await updateDeposit(from.id,`${json["TXNAMOUNT"] * rate} Points On ${new Date().getDate()}`)
-      return await ctx.reply(
+      await ctx.reply(
         `<b>✅ Your Deposit Was Success\n\n👉 Amount : </b><code>${
           json["TXNAMOUNT"]
         }₹</code>\n<b>👉 Balance Added : </b><code>${
@@ -60,6 +61,9 @@ export async function paytmDeposit(
           reply_markup: myKeyboard,
         },
       );
+      return await ctx.api.sendMessage(config.LOGS_USERNAME,`<b>✅ New Deposit Recieved ( Paytm )\n\n👤 User : <a href='tg://user?id=${from.id}'>${from.id}</a>\n👉 Points Added : </b><code>${
+        parseInt(json["TXNAMOUNT"]) * rate
+      }</code><b>🤑 Amount : </b><code>${json["TXNAMOUNT"]}₹</code>`)
     }
   }
 }

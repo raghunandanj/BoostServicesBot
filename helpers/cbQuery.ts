@@ -1,5 +1,5 @@
 import { Composer, InlineKeyboard, Keyboard } from "grammy/mod.ts";
-import { getUserDetails, updateBalance, updateDeposit } from "../db.ts";
+import { getUserDetails, isValidDeposit, newDeposit, updateBalance, updateDeposit } from "../db.ts";
 import { MyContext } from "../bot.ts";
 import config from "../env.ts";
 const myKeyboard = new Keyboard()
@@ -122,10 +122,14 @@ composer
     const orderID = ctx.match?.[1].split("_")[0];
     const amount = ctx.match?.[1].split("_")[1];
     const data = await orderStatus(orderID);
+    const isValid = await isValidDeposit(orderID);
+    const user = ctx.callbackQuery.from.id
     if (data["status"] == "Paid") {
+      if(isValid){
       await ctx.deleteMessage();
-      await updateBalance(ctx.callbackQuery.from.id, parseInt(amount) * rate);
-      await updateDeposit(ctx.callbackQuery.from.id,`${parseInt(amount) * rate} Points On ${new Date().getDate()}`)
+      await updateBalance(user, parseInt(amount) * rate);
+      await newDeposit(orderID);
+      await updateDeposit(user,`${parseInt(amount) * rate} Points On ${new Date().getDate()}`)
       await ctx.reply(
         `<b>✅ Deposit Was Successfull\n\n👉 Points Added : </b><code>${
           parseInt(amount) * rate
@@ -134,6 +138,12 @@ composer
           reply_markup: myKeyboard,
         },
       );
+      await ctx.api.sendMessage(config.LOGS_USERNAME,`<b>✅ New Deposit Recieved ( UPI )\n\n👤 User : <a href='tg://user?id=${user}'>${user}</a>\n👉 Points Added : </b><code>${
+        parseInt(amount) * rate
+      }</code><b>🤑 Amount : </b><code>${amount}₹</code>`)
+      } else {
+        await ctx.reply("<b>❌ Deposit Not Found / Already Redeemed</b>");
+      }
     } else {
       await ctx.reply("<b>❌ Deposit Not Found</b>");
     }
@@ -176,7 +186,7 @@ composer
           .text("ETH", "Address_ETH")
           .text("DOGE", "Address_DOGE")
           .text("BCH", "Address_BCH").row()
-          .text("Paytm", "PaytmDeposit").row()
+          .text("Paytm", "PaytmDeposit")
           .text("UPI", "UPIDeposit").row()
           .text("Other Methods", "Others")
           .text("📥 History", "depositHistory"),
