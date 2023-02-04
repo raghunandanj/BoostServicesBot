@@ -67,7 +67,7 @@ export async function upiDeposit(
     amount = parseInt(amo);
   }
   const newAmount = amount + parseInt(`${(0.05 * amount)}`)
-  const order = `BOOST${rand(100,10000) + rand(100,10000)}SERV`
+  const order = `BOOST${rand(100,10000) + rand(100,10000)}`
   return await ctx.reply("<b>✅ Your Payment Link Has Been Generated - Click The Button Below To Pay</b>\n\n<i>⚠️ Note : There Is A 5% Tax On Our UPI Deposit & Any Less Amount Paid Is Rejected</i>",{
     reply_markup : new InlineKeyboard()
     .url("Pay Now",`https://crazycamps.in/UPI/?amount=${newAmount}&email=${email}&number=${number}&orderID=${order}`)

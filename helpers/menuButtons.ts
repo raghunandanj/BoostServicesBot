@@ -65,7 +65,7 @@ composer
           .text("DOGE", "Address_DOGE")
           .text("BCH", "Address_BCH").row()
           .text("Paytm","PaytmDeposit").row()
-//          .text("UPI","UPIDeposit").row()
+          .text("UPI","UPIDeposit").row()
           .text("Other Methods", "Others")
           .text("📥 History","depositHistory"),
       },
