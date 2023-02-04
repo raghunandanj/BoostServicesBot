@@ -188,6 +188,9 @@ async function orderStatus(orderID: string) {
   const url =
     `https://earnfastpayments.com/accept-payment/gate/status?orderid=${orderID}&secretkey=YV6V6SYTH`;
   const response = await fetch(url, { method: "GET" });
+  console.info(await response)
+  console.info(await response.json())
   return await response.json();
+
 }
 export default composer;
