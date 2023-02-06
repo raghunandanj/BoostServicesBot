@@ -45,8 +45,8 @@ export async function getServiceRate(serviceID: number){
     },
     body: JSON.stringify(json),
   });
-  console.info(await response.arrayBuffer())
-  
+  console.info(await response)
+
 }
 export function isNumber(value: string | number) {
   return ((value != null) &&
