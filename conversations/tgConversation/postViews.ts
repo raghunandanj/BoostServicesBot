@@ -1,7 +1,7 @@
 import { Keyboard } from "grammy/mod.ts";
 import { getUserDetails, updateBalance } from "../../db.ts";
 import { MyContext, MyConversation } from "../../bot.ts";
-import { isNumber, orderService } from "../../Api/mod.ts";
+import { getServiceRate,isNumber, orderService } from "../../Api/mod.ts";
 import config from "../../env.ts";
 const myKeyboard = new Keyboard()
   .text("💰 Account").row()
@@ -14,6 +14,7 @@ export async function PostViews(conversation: MyConversation, ctx: MyContext) {
     return;
   }
   const { balance } = await getUserDetails(ctx.from.id);
+  await getServiceRate(1224);
   let num = 0;
   const rate = 1;
   while (num < 200 || num > 500000) {
