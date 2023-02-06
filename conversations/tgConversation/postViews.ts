@@ -14,7 +14,7 @@ export async function PostViews(conversation: MyConversation, ctx: MyContext) {
     return;
   }
   const { balance } = await getUserDetails(ctx.from.id);
-  await getServiceRate(1224);
+  console.info(await getServiceRate(1224));
   let num = 0;
   const rate = 1;
   while (num < 200 || num > 500000) {

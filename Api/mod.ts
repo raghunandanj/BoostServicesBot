@@ -46,8 +46,10 @@ export async function getServiceRate(serviceID: number){
     body: JSON.stringify(json),
   });
   const dataArray = await response.json()
-  const rate = dataArray.find((o: { service: string; }) => o.service === String(serviceID))
-  console.info(rate)
+  const serviceData = dataArray.find((o: { service: string; }) => o.service === String(serviceID))
+  const rate = parseFloat(serviceData.rate)
+  const INRprice = 83
+  return rate*INRprice
 }
 export function isNumber(value: string | number) {
   return ((value != null) &&
