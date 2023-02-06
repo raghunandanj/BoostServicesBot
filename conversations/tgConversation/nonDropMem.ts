@@ -19,7 +19,7 @@ export async function membersNonDrop(
   const { balance } = await getUserDetails(ctx.from.id);
   let num = 0;
   const rateInPoints = (await getServiceRate(1252))*2; // Points Per 1
-  const rate = Math.round(rateInPoints + (0.3*rateInPoints)) // 30% commission
+  const rate = Math.round(rateInPoints + (0.25*rateInPoints)) // 30% commission
   while (num < 100 || num > 10000) {
     await ctx.reply(
       "*👤 Enter Number Of Non\\-Drop Members \\( Real \\- 30 Days Refill\\) Required Between* `100` *And* `10000`:\n\n*💰 Your Credits :* `" +
