@@ -1,7 +1,7 @@
 import { Keyboard } from "grammy/mod.ts";
 import { getUserDetails, updateBalance } from "../../db.ts";
 import { MyContext, MyConversation } from "../../bot.ts";
-import { isNumber, orderService } from "../../Api/mod.ts";
+import {getServiceRate, isNumber, orderService } from "../../Api/mod.ts";
 import config from "../../env.ts";
 const myKeyboard = new Keyboard()
   .text("💰 Account").row()
@@ -17,8 +17,9 @@ export async function negReactions(
     return;
   }
   const { balance } = await getUserDetails(ctx.from.id);
+  const rateInPoints = (await getServiceRate(844))*2; // Points Per 1
+  const rate = Math.round(rateInPoints + (0.45*rateInPoints)) // 30% commission
   let num = 0;
-  const rate = 30;
   while (num < 20 || num > 10000) {
     await ctx.reply(
       "*🤬 Enter Number Of Negative Reactions Required Between* `20` *And* `10000`:\n\n*💰 Your Credits :* `" +

@@ -1,7 +1,7 @@
 import { Keyboard } from "grammy/mod.ts";
 import { getUserDetails, updateBalance } from "../../db.ts";
 import { MyContext, MyConversation } from "../../bot.ts";
-import { isNumber, orderService } from "../../Api/mod.ts";
+import {getServiceRate, isNumber, orderService } from "../../Api/mod.ts";
 import config from "../../env.ts";
 const myKeyboard = new Keyboard()
   .text("💰 Account").row()
@@ -14,8 +14,9 @@ export async function members(conversation: MyConversation, ctx: MyContext) {
     return;
   }
   const { balance } = await getUserDetails(ctx.from.id);
+  const rateInPoints = (await getServiceRate(365))*2; // Points Per 1
+  const rate = Math.round(rateInPoints + (0.3*rateInPoints)) // 30% commission
   let num = 0;
-  const rate = 50;
   while (num < 100 || num > 10000) {
     await ctx.reply(
       "*👤 Enter Number Of Members Required Between* `100` *And* `10000`:\n\n*💰 Your Credits :* `" +
