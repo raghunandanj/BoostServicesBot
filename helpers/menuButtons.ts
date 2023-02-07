@@ -64,7 +64,7 @@ composer
           .text("ETH", "Address_ETH")
           .text("DOGE", "Address_DOGE")
           .text("BCH", "Address_BCH").row()
-          .text("Paytm","PaytmDeposit").row()
+          .text("Paytm","PaytmDeposit")
           .text("UPI","UPIDeposit").row()
           .text("Other Methods", "Others")
           .text("📥 History","depositHistory"),
