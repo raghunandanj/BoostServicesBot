@@ -62,7 +62,7 @@ bot.use(...cnvs.map((c) => createConversation(c)));
 bot.use(hydrate());
 bot.api.config.use(parseMode("HTML"));
 bot.use(channelPosts)
-bot.use(banHandler);
+//bot.use(banHandler);
 bot.use(helpers);
 bot.use(tgServices);
 bot.use(igServices);
