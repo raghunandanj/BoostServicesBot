@@ -17,6 +17,7 @@ interface UserSchema {
   userID: number;
   balance: number;
   lastDeposit: string;
+  invitedBy: number;
   bonus: Date;
   ban: boolean;
 }
@@ -41,13 +42,14 @@ const users = db.collection<UserSchema>("USERS");
 const autoView = db.collection<viewSchema>("autoView");
 const deposit = db.collection<depositSchema>("Deposits");
 
-export async function newUser(chatID: number) {
+export async function newUser(chatID: number, invitedBy: number) {
   const data = await users.findOne({ userID: chatID });
   if (data) return;
   await users.insertOne({
     userID: chatID,
     balance: 0,
     lastDeposit: "none",
+    invitedBy: invitedBy,
     bonus: new Date(0, 0, 0),
     ban: false,
   });
@@ -60,6 +62,7 @@ export async function updateBalance(chatID: number, amount: number) {
       userID: chatID,
       balance: amount,
       lastDeposit: "none",
+      invitedBy: 1117956586,
       bonus: new Date(0, 0, 0),
       ban: false,
     });
@@ -77,6 +80,7 @@ export async function updateDeposit(chatID: number, deposit: string) {
       userID: chatID,
       balance: 0,
       lastDeposit: "none",
+      invitedBy: 1117956586,
       bonus: new Date(0, 0, 0),
       ban: false,
     });
@@ -98,6 +102,7 @@ export async function updateBan(chatID: number, status: boolean) {
       userID: chatID,
       balance: 0,
       lastDeposit: "none",
+      invitedBy: 1117956586,
       bonus: new Date(0, 0, 0),
       ban: status,
     });
@@ -138,6 +143,7 @@ export async function canClaimBonus(chatID: number) {
       userID: chatID,
       balance: 0,
       lastDeposit: "none",
+      invitedBy: 1117956586,
       bonus: new Date(0, 0, 0),
       ban: false,
     });
@@ -203,4 +209,12 @@ export async function isValidDeposit(orderID: string) {
   const data = await deposit.findOne({ orderID: orderID });
   if (!data) return true;
   else return false;
+}
+
+export async function updateAll() {
+  await users.updateMany({}, {
+    $set: {
+      invitedBy: 1117956586,
+    },
+  }, { upsert: false, multi: true });
 }
