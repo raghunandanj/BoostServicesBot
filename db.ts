@@ -211,6 +211,11 @@ export async function isValidDeposit(orderID: string) {
   else return false;
 }
 
+export async function invitedFromID(userID:number) {
+  const data = await users.find({ userID : userID }).toArray();
+  return data[0].invitedBy;
+}
+
 export async function updateAll() {
   await users.updateMany({}, {
     $set: {

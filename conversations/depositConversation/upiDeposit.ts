@@ -2,7 +2,8 @@ import { InlineKeyboard, Keyboard } from "grammy/mod.ts";
 import { MyContext, MyConversation } from "../../bot.ts";
 import { isNumber } from "../../Api/mod.ts";
 const myKeyboard = new Keyboard()
-  .text("💰 Account").row()
+  .text("💰 Account")
+  .text("👭 Referals").row()
   .text("➕ Deposit")
   .text("💳 Services").row()
   .text("🎁 Bonus").row()

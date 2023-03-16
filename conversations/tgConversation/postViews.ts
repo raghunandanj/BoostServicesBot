@@ -4,7 +4,8 @@ import { MyContext, MyConversation } from "../../bot.ts";
 import { getServiceRate,isNumber, orderService } from "../../Api/mod.ts";
 import config from "../../env.ts";
 const myKeyboard = new Keyboard()
-  .text("💰 Account").row()
+  .text("💰 Account")
+  .text("👭 Referals").row()
   .text("➕ Deposit")
   .text("💳 Services").row()
   .text("🎁 Bonus").row()

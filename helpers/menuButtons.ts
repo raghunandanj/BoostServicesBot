@@ -3,7 +3,8 @@ import { MyContext } from "../bot.ts";
 import { canClaimBonus, getUserDetails, updateBalance } from "../db.ts";
 const composer = new Composer<MyContext>();
 const myKeyboard = new Keyboard()
-  .text("💰 Account").row()
+  .text("💰 Account")
+  .text("👭 Referals").row()
   .text("➕ Deposit")
   .text("💳 Services").row()
   .text("🎁 Bonus").row()
@@ -71,6 +72,11 @@ composer
       },
     );
   });
+composer
+  .chatType("private")
+  .hears("👭 Referals",async(ctx) => {
+    await ctx.reply(`<b>🔏 Your Invite Link : https://t.me/@${(await ctx.api.getMe()).username}?start=${ctx.from.id}</b>\n\n<i>🥳 You Will Recieve 15% Commission Of Your Referal Deposits Directly In Your Account ✅</i>`)
+  })
 composer
   .chatType("private")
   .hears("🔙 Back", async (ctx) => {

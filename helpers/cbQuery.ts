@@ -1,9 +1,17 @@
 import { Composer, InlineKeyboard, Keyboard } from "grammy/mod.ts";
-import { getUserDetails, isValidDeposit, newDeposit, updateBalance, updateDeposit } from "../db.ts";
+import {
+  getUserDetails,
+  invitedFromID,
+  isValidDeposit,
+  newDeposit,
+  updateBalance,
+  updateDeposit,
+} from "../db.ts";
 import { MyContext } from "../bot.ts";
 import config from "../env.ts";
 const myKeyboard = new Keyboard()
-  .text("💰 Account").row()
+  .text("💰 Account")
+  .text("👭 Referals").row()
   .text("➕ Deposit")
   .text("💳 Services").row()
   .text("🎁 Bonus").row()
@@ -12,16 +20,16 @@ const composer = new Composer<MyContext>();
 composer
   .chatType("private")
   .callbackQuery("PaytmDeposit", async (ctx) => {
-    console.info("Here")
-    await ctx.deleteMessage()
+    console.info("Here");
+    await ctx.deleteMessage();
     await ctx.conversation.enter("paytmDeposit");
   });
 composer
   .chatType("private")
   .callbackQuery("UPIDeposit", async (ctx) => {
-    await ctx.deleteMessage()
+    await ctx.deleteMessage();
     await ctx.conversation.enter("upiDeposit");
-  }); 
+  });
 composer
   .chatType("private")
   .callbackQuery("mainmenu", async (ctx) => {
@@ -64,7 +72,8 @@ composer
   .chatType("private")
   .callbackQuery(/Deposit(.*)/, async (ctx) => {
     const data = ctx.match?.[1].split(" ");
-    const tgID = data[1];
+    const tgID = parseInt(data[1]);
+    const invitedFrom = await invitedFromID(tgID);
     const toAdd = parseInt(data[2]) * 2000;
     await ctx.deleteMessage();
     await ctx.api.sendMessage(
@@ -73,23 +82,31 @@ composer
         data[2]
       }₹ Has Now Been Confirmed and is Added to your balance</b>`,
     );
-    await updateBalance(parseInt(tgID), toAdd);
+    await updateBalance(tgID, toAdd);
+    await updateBalance(invitedFrom, 0.15 * toAdd); // Adding 15% Referal Deposit Commission
     await updateDeposit(
-      parseInt(tgID),
+      tgID,
       `${toAdd} Points On ${new Date().getDate()}`,
     );
     await ctx.api.sendMessage(
       `${config.LOGS_USERNAME}`,
       `<b>✅ New Deposit Confirmed\n\n👤 User : <a href='tg://user?id=${tgID}'>${tgID}</a>\n👉 Amount :</b> <code>${
         parseInt(data[2])
-      }₹</code>\n<b>💸 Points Credited :</b> <code>${toAdd} Points</code>\n\n<b>🤖 Keep Using : @${
+      }₹</code>\n👤 Invited From : <a href='tg://user?id=${invitedFrom}'>${invitedFrom}</a>\n<b>💸 Points Credited :</b> <code>${toAdd} Points</code>\n\n<b>🤖 Keep Using : @${
         (await ctx.api.getMe()).username
       }</b>`,
       {
         parse_mode: "HTML",
       },
     );
+    await ctx.api.sendMessage(
+      invitedFrom,
+      `<b>🎁 Referal Deposit Commission Of ${
+        0.15 * toAdd
+      } Points Added To Your Account</b>`,
+    );
   });
+
 // Paytm & UPI Deposit In TgServices/services.ts
 
 composer
@@ -123,24 +140,37 @@ composer
     const amount = ctx.match?.[1].split("_")[1];
     const data = await orderStatus(orderID);
     const isValid = await isValidDeposit(orderID);
-    const user = ctx.callbackQuery.from.id
+    const user = ctx.callbackQuery.from.id;
+    const invitedFrom = await invitedFromID(user);
+    const toAdd = parseInt(amount) * rate;
     if (data["status"] == "Paid") {
-      if(isValid){
-      await ctx.deleteMessage();
-      await updateBalance(user, parseInt(amount) * rate);
-      await newDeposit(orderID);
-      await updateDeposit(user,`${parseInt(amount) * rate} Points On ${new Date().getDate()}`)
-      await ctx.reply(
-        `<b>✅ Deposit Was Successfull\n\n👉 Points Added : </b><code>${
-          parseInt(amount) * rate
-        }</code>`,
-        {
-          reply_markup: myKeyboard,
-        },
-      );
-      await ctx.api.sendMessage(config.LOGS_USERNAME,`<b>✅ New Deposit Recieved ( UPI )\n\n👤 User : <a href='tg://user?id=${user}'>${user}</a>\n👉 Points Added : </b><code>${
-        parseInt(amount) * rate
-      }</code>\n<b>🤑 Amount : </b><code>${amount}₹</code>`)
+      if (isValid) {
+        await ctx.deleteMessage();
+        await updateBalance(user, toAdd); // Update User Balance
+        await updateBalance(invitedFrom, 0.15 * toAdd); // 15% Referal Commission To Referal By
+        await newDeposit(orderID);
+        await updateDeposit(
+          user,
+          `${toAdd} Points On ${new Date().getDate()}`,
+        );
+        await ctx.reply(
+          `<b>✅ Deposit Was Successfull\n\n👉 Points Added : </b><code>${toAdd}</code>`,
+          {
+            reply_markup: myKeyboard,
+          },
+        );
+        await ctx.api.sendMessage(
+          invitedFrom,
+          `<b>🎁 Referal Deposit Commission Of ${
+            0.15 * toAdd
+          } Points Added To Your Account</b>`,
+        );
+        await ctx.api.sendMessage(
+          config.LOGS_USERNAME,
+          `<b>✅ New Deposit Recieved ( UPI )\n\n👤 User : <a href='tg://user?id=${user}'>${user}</a>\n👤 Invited From : <a href='tg://user?id=${invitedFrom}'>${invitedFrom}</a>\n👉 Points Added : </b><code>${
+            parseInt(amount) * rate
+          }</code>\n<b>🤑 Amount : </b><code>${amount}₹</code>`,
+        );
       } else {
         await ctx.reply("<b>❌ Deposit Not Found / Already Redeemed</b>");
       }
@@ -199,6 +229,5 @@ async function orderStatus(orderID: string) {
     `https://earnfastpayments.com/accept-payment/gate/status?orderid=${orderID}&secretkey=YV6V6SYTH`;
   const response = await fetch(url, { method: "GET" });
   return await response.json();
-
 }
 export default composer;

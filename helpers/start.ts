@@ -6,7 +6,7 @@ const composer = new Composer<MyContext>();
 
 composer
   .chatType("private")
-  .hears(/^\/start (.+[a-zA-Z1-9]$)/,async(ctx) => {
+  .hears(/^\/start (.+[a-zA-Z1-9]$)/, async (ctx) => {
     await ctx.reply(
       "*Hey User \\! Welcome To Our Bot\n\nGet Help From The Buttons Below*",
       {
@@ -17,8 +17,12 @@ composer
           .url("💬 Support", "https://t.me/Getting09"),
       },
     );
-    await newUser(ctx.from.id,parseInt(ctx.match?.[1]));
-  })
+    await ctx.api.sendMessage(
+      ctx.match?.[1],
+      `<b>✅ New Referal On Your Invite Link\n\n🎉 Ask Them To Deposit And Recieve Referal Commission From Our Side</b>`,
+    );
+    await newUser(ctx.from.id, parseInt(ctx.match?.[1]));
+  });
 composer
   .chatType("private")
   .command("start", async (ctx) => {
@@ -32,7 +36,7 @@ composer
           .url("💬 Support", "https://t.me/Getting09"),
       },
     );
-    await newUser(ctx.from.id,1117956586);
+    await newUser(ctx.from.id, 1117956586);
   });
 
 export default composer;

@@ -1,10 +1,11 @@
 import { InputFile, Keyboard } from "grammy/mod.ts";
-import { isValidDeposit, newDeposit, updateBalance, updateDeposit } from "../../db.ts";
+import { invitedFromID, isValidDeposit, newDeposit, updateBalance, updateDeposit } from "../../db.ts";
 import { MyContext, MyConversation } from "../../bot.ts";
 import { isNumber } from "../../Api/mod.ts";
 import config from "../../env.ts";
 const myKeyboard = new Keyboard()
-  .text("💰 Account").row()
+  .text("💰 Account")
+  .text("👭 Referals").row()
   .text("➕ Deposit")
   .text("💳 Services").row()
   .text("🎁 Bonus").row()
@@ -48,8 +49,11 @@ export async function paytmDeposit(
         reply_markup: myKeyboard,
       });
     } else {
+      const invitedFrom = await invitedFromID(from.id)
+      const toAdd = json["TXNAMOUNT"] * rate
       await newDeposit(text)
-      await updateBalance(from.id, json["TXNAMOUNT"] * rate);
+      await updateBalance(from.id, toAdd );
+      await updateBalance(invitedFrom, toAdd * 0.15); // 15% Referal Commission
       await updateDeposit(from.id,`${json["TXNAMOUNT"] * rate} Points On ${new Date().getDate()}`)
       await ctx.reply(
         `<b>✅ Your Deposit Was Success\n\n👉 Amount : </b><code>${
@@ -61,7 +65,13 @@ export async function paytmDeposit(
           reply_markup: myKeyboard,
         },
       );
-      return await ctx.api.sendMessage(config.LOGS_USERNAME,`<b>✅ New Deposit Recieved ( Paytm )\n\n👤 User : <a href='tg://user?id=${from.id}'>${from.id}</a>\n👉 Points Added : </b><code>${
+      await ctx.api.sendMessage(
+        invitedFrom,
+        `<b>🎁 Referal Deposit Commission Of ${
+          0.15 * toAdd
+        } Points Added To Your Account</b>`,
+      );
+      return await ctx.api.sendMessage(config.LOGS_USERNAME,`<b>✅ New Deposit Recieved ( Paytm )\n\n👤 User : <a href='tg://user?id=${from.id}'>${from.id}</a>\n👤 Invited From : <a href='tg://user?id=${invitedFrom}'>${invitedFrom}</a>\n👉 Points Added : </b><code>${
         parseInt(json["TXNAMOUNT"]) * rate
       }</code>\n<b>🤑 Amount : </b><code>${json["TXNAMOUNT"]}₹</code>`)
     }
