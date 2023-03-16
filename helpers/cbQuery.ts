@@ -35,19 +35,14 @@ composer
   .callbackQuery("mainmenu", async (ctx) => {
     await ctx.deleteMessage();
     await ctx.reply("<b>📭 Main Menu</b>", {
-      reply_markup: new Keyboard()
-        .text("💰 Account").row()
-        .text("➕ Deposit")
-        .text("💳 Services").row()
-        .text("🎁 Bonus").row()
-        .resized(),
+      reply_markup: myKeyboard
     });
   });
 composer
   .chatType("private")
   .callbackQuery("usage-help", async (ctx) => {
     await ctx.editMessageText(
-      "<b>Here Is The Description Of Bot Commands\n\n</b><code>💰 Account</code> - <b>Get Your Account Info And Balance</b>\n<code>➕ Deposit</code> - <b>Deposit Money To Your Account</b>\n<code>💳 Services</code> - <b>Get All Active Social Media Boosting Services</b>\n<code>🎁 Bonus</code> - <b>Get Daily Free Points\n\nClick On '📭 Menu' Button To Get All Bot Commands As A Menu</b>",
+      "<b>Here Is The Description Of Bot Commands\n\n</b><code>💰 Account</code> - <b>Get Your Account Info And Balance</b>\n<code>👭 Referals</code> - <b>Generate Your Invite Link</b>\n<code>➕ Deposit</code> - <b>Deposit Money To Your Account</b>\n<code>💳 Services</code> - <b>Get All Active Social Media Boosting Services</b>\n<code>🎁 Bonus</code> - <b>Get Daily Free Points\n\nClick On '📭 Menu' Button To Get All Bot Commands As A Menu</b>",
       {
         reply_markup: new InlineKeyboard()
           .text("<< Back", "cancelUsageHelp")
