@@ -17,11 +17,12 @@ composer
           .url("💬 Support", "https://t.me/Getting09"),
       },
     );
+    const isNew = await newUser(ctx.from.id, parseInt(ctx.match?.[1]));
+    if(!isNew) return
     await ctx.api.sendMessage(
       ctx.match?.[1],
       `<b>✅ New Referal On Your Invite Link\n\n🎉 Ask Them To Deposit And Recieve Referal Commission From Our Side</b>`,
     );
-    await newUser(ctx.from.id, parseInt(ctx.match?.[1]));
   });
 composer
   .chatType("private")

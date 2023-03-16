@@ -44,7 +44,7 @@ const deposit = db.collection<depositSchema>("Deposits");
 
 export async function newUser(chatID: number, invitedBy: number) {
   const data = await users.findOne({ userID: chatID });
-  if (data) return;
+  if (data) return false;
   await users.insertOne({
     userID: chatID,
     balance: 0,
