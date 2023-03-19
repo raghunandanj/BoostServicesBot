@@ -1,4 +1,4 @@
 import { instagramViews } from "./instagramViews.ts";
 import { instagramFollowers } from "./instagramFollowers.ts";
 import { instagramLikes } from "./instagramLikes.ts";
-export { instagramViews , instagramFollowers , instagramLikes}
+export { instagramFollowers, instagramLikes, instagramViews };

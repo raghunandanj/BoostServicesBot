@@ -1,8 +1,9 @@
 import { InputFile, Keyboard } from "grammy/mod.ts";
-import { invitedFromID, isValidDeposit, newDeposit, updateBalance, updateDeposit } from "../../db.ts";
-import { MyContext, MyConversation } from "../../bot.ts";
+import { invitedFromID , updateBalance , updateDeposit } from "../../database/users.ts";
+import { isValidDeposit, newDeposit } from "../../database/deposits.ts";
+import { MyContext, MyConversation } from "types";
 import { isNumber } from "../../Api/mod.ts";
-import config from "../../env.ts";
+import config from "env";
 const myKeyboard = new Keyboard()
   .text("💰 Account")
   .text("👭 Referals").row()

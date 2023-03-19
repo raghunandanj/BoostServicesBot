@@ -1,5 +1,6 @@
 import config from "./env.ts";
-import { Bot, Context, GrammyError, HttpError, session } from "grammy/mod.ts";
+import { Bot, GrammyError, HttpError, session } from "grammy/mod.ts";
+import { MyContext } from "./core/types.ts";
 import {
   autoView,
   members,
@@ -8,7 +9,10 @@ import {
   posReactions,
   PostViews,
 } from "./conversations/tgConversation/mod.ts";
-import { paytmDeposit , upiDeposit } from "./conversations/depositConversation/mod.ts";
+import {
+  paytmDeposit,
+  upiDeposit,
+} from "./conversations/depositConversation/mod.ts";
 import { addBalance, admin, banUser, unbanUser } from "./admin/mod.ts";
 import {
   instagramFollowers,
@@ -16,24 +20,13 @@ import {
   instagramViews,
 } from "./conversations/igConversation/mod.ts";
 import helpers from "./helpers/mod.ts";
-import channelPosts from "./helpers/channelPost.ts"
-import banHandler from "./helpers/isBan.ts";
-import tgServices from "./TgServices/services.ts";
-import igServices from "./IGServices/services.ts";
-import { hydrate, HydrateFlavor } from "hydrate";
-import { parseMode, type ParseModeFlavor } from "parse-mode";
-import {
-  type Conversation,
-  type ConversationFlavor,
-  conversations,
-  createConversation,
-} from "conversations";
-export type MyContext = ParseModeFlavor<
-  HydrateFlavor<
-    Context & ConversationFlavor
-  >
->;
-export type MyConversation = Conversation<MyContext>;
+import channelPosts from "./helpers/channelPost.ts";
+// import banHandler from "./helpers/isBan.ts";
+import tgServices from "./services/TgServices/services.ts";
+import igServices from "./services/IGServices/services.ts";
+import { hydrate } from "hydrate";
+import { parseMode } from "parse-mode";
+import { conversations, createConversation } from "conversations";
 
 export const bot = new Bot<MyContext>(config.BOT_TOKEN);
 const cnvs = [
@@ -61,7 +54,7 @@ bot.use(conversations());
 bot.use(...cnvs.map((c) => createConversation(c)));
 bot.use(hydrate());
 bot.api.config.use(parseMode("HTML"));
-bot.use(channelPosts)
+bot.use(channelPosts);
 //bot.use(banHandler);
 bot.use(helpers);
 bot.use(tgServices);

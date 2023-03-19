@@ -1,5 +1,5 @@
 import { Composer, Keyboard } from "grammy/mod.ts";
-import { MyContext } from "../bot.ts";
+import { MyContext } from "types";
 const composer = new Composer<MyContext>();
 
 composer

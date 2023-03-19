@@ -2,13 +2,12 @@ import { Composer, InlineKeyboard, Keyboard } from "grammy/mod.ts";
 import {
   getUserDetails,
   invitedFromID,
-  isValidDeposit,
-  newDeposit,
   updateBalance,
   updateDeposit,
-} from "../db.ts";
-import { MyContext } from "../bot.ts";
-import config from "../env.ts";
+} from "../database/users.ts";
+import { isValidDeposit, newDeposit } from "../database/deposits.ts";
+import { MyContext } from "types";
+import config from "env";
 const myKeyboard = new Keyboard()
   .text("💰 Account")
   .text("👭 Referals").row()
@@ -35,7 +34,7 @@ composer
   .callbackQuery("mainmenu", async (ctx) => {
     await ctx.deleteMessage();
     await ctx.reply("<b>📭 Main Menu</b>", {
-      reply_markup: myKeyboard
+      reply_markup: myKeyboard,
     });
   });
 composer

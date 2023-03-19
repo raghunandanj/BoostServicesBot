@@ -1,46 +1,6 @@
-import { MongoClient, ObjectId } from "mongo";
-import config from "./env.ts";
-const client = new MongoClient();
-let MONGO_URL = config.MONGO_URL;
-if (!MONGO_URL.endsWith("authMechanism=SCRAM-SHA-1")) {
-  MONGO_URL += "&authMechanism=SCRAM-SHA-1";
-}
-try {
-  await client.connect(MONGO_URL);
-  console.log("Connected To Mongo DB");
-} catch (err) {
-  console.error("Error connecting to MongoDB", err);
-}
-
-interface UserSchema {
-  _id: ObjectId;
-  userID: number;
-  balance: number;
-  lastDeposit: string;
-  invitedBy: number;
-  bonus: Date;
-  ban: boolean;
-}
-
-interface viewSchema {
-  _id: ObjectId;
-  channel_id: number;
-  channel_username: string | undefined;
-  postCount: number;
-  viewCount: number;
-  speed: string;
-}
-
-interface depositSchema {
-  _id: ObjectId;
-  orderID: string;
-}
-
-const db = client.database(config.BOT_USERNAME);
-
+import { db } from "./connection.ts";
+import { UserSchema } from "interfaces";
 const users = db.collection<UserSchema>("USERS");
-const autoView = db.collection<viewSchema>("autoView");
-const deposit = db.collection<depositSchema>("Deposits");
 
 export async function newUser(chatID: number, invitedBy: number) {
   const data = await users.findOne({ userID: chatID });
@@ -168,51 +128,8 @@ export async function canClaimBonus(chatID: number) {
   } else return false;
 }
 
-export async function addAutoViewChannel(
-  id: number,
-  username: string | undefined,
-  postCount: number,
-  viewCount: number,
-  speed: string,
-) {
-  const data = await autoView.findOne({ channel_id: id });
-  if (data) return;
-  await autoView.insertOne({
-    channel_id: id,
-    channel_username: username,
-    postCount: postCount,
-    viewCount: viewCount,
-    speed: speed,
-  });
-}
-
-export async function autoViewDetails(id: number) {
-  const data = await autoView.find({ channel_id: id }).toArray();
-  return data[0] ?? null;
-}
-
-export async function deductPostCount(id: number) {
-  await autoView.updateOne({ channel_id: id }, { $inc: { postCount: -1 } }, {
-    upsert: true,
-  });
-}
-
-export async function removeAutoView(channel_id: number, postCount: number) {
-  await autoView.deleteOne({ channel_id: channel_id, postCount: postCount });
-}
-
-export async function newDeposit(orderID: string) {
-  await deposit.insertOne({ orderID: orderID });
-}
-
-export async function isValidDeposit(orderID: string) {
-  const data = await deposit.findOne({ orderID: orderID });
-  if (!data) return true;
-  else return false;
-}
-
-export async function invitedFromID(userID:number) {
-  const data = await users.find({ userID : userID }).toArray();
+export async function invitedFromID(userID: number) {
+  const data = await users.find({ userID: userID }).toArray();
   return data[0].invitedBy;
 }
 

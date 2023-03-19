@@ -1,6 +1,10 @@
 import { Composer, InlineKeyboard, Keyboard } from "grammy/mod.ts";
-import { MyContext } from "../bot.ts";
-import { canClaimBonus, getUserDetails, updateBalance } from "../db.ts";
+import { MyContext } from "types";
+import {
+  canClaimBonus,
+  getUserDetails,
+  updateBalance,
+} from "../database/users.ts";
 const composer = new Composer<MyContext>();
 const myKeyboard = new Keyboard()
   .text("💰 Account")
@@ -55,7 +59,7 @@ composer
   });
 composer
   .chatType("private")
-  .hears("➕ Deposit",  async (ctx) => {
+  .hears("➕ Deposit", async (ctx) => {
     await ctx.reply(
       "<b>⚠️ Your Deposit Fund Can Only Be Used To Buy Services And Is Not Withdrawable\n💰 Rate : 1₹ / 0.012$ = 2000 Points</b>\n\n<i>👇 Choose a method from below to deposit :</i>",
       {
@@ -65,18 +69,22 @@ composer
           .text("ETH", "Address_ETH")
           .text("DOGE", "Address_DOGE")
           .text("BCH", "Address_BCH").row()
-          .text("Paytm","PaytmDeposit")
-          .text("UPI","UPIDeposit").row()
+          .text("Paytm", "PaytmDeposit")
+          .text("UPI", "UPIDeposit").row()
           .text("Other Methods", "Others")
-          .text("📥 History","depositHistory"),
+          .text("📥 History", "depositHistory"),
       },
     );
   });
 composer
   .chatType("private")
-  .hears("👭 Referals",async(ctx) => {
-    await ctx.reply(`<b>🔏 Your Invite Link : https://t.me/${(await ctx.api.getMe()).username}?start=${ctx.from.id}</b>\n\n<i>🥳 You Will Recieve 15% Commission Of Your Referal Deposits Directly In Your Account ✅</i>`)
-  })
+  .hears("👭 Referals", async (ctx) => {
+    await ctx.reply(
+      `<b>🔏 Your Invite Link : https://t.me/${
+        (await ctx.api.getMe()).username
+      }?start=${ctx.from.id}</b>\n\n<i>🥳 You Will Recieve 15% Commission Of Your Referal Deposits Directly In Your Account ✅</i>`,
+    );
+  });
 composer
   .chatType("private")
   .hears("🔙 Back", async (ctx) => {

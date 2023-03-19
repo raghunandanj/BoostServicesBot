@@ -1,6 +1,6 @@
 import { Composer, InlineKeyboard } from "grammy/mod.ts";
-import { MyContext } from "../bot.ts";
-import { newUser } from "../db.ts";
+import { MyContext } from "types";
+import { newUser } from "../database/users.ts";
 
 const composer = new Composer<MyContext>();
 

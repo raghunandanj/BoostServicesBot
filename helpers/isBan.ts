@@ -1,6 +1,6 @@
 import { InlineKeyboard } from "grammy/mod.ts";
-import { getUserDetails } from "../db.ts";
-import { MyContext } from "../bot.ts";
+import { getUserDetails } from "../database/users.ts";
+import { MyContext } from "types";
 
 // deno-lint-ignore ban-types
 const banHandler = async (ctx: MyContext, next: Function) => {

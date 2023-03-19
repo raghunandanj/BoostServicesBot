@@ -1,6 +1,6 @@
 import { Composer } from "grammy/mod.ts";
 import { orderService } from "../Api/mod.ts";
-import { autoViewDetails, deductPostCount, removeAutoView } from "../db.ts";
+import { autoViewDetails, deductPostCount, removeAutoView } from "../database/autoView.ts";
 
 const composer = new Composer();
 

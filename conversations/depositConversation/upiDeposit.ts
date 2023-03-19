@@ -1,5 +1,5 @@
 import { InlineKeyboard, Keyboard } from "grammy/mod.ts";
-import { MyContext, MyConversation } from "../../bot.ts";
+import { MyContext, MyConversation } from "types";
 import { isNumber } from "../../Api/mod.ts";
 const myKeyboard = new Keyboard()
   .text("💰 Account")
