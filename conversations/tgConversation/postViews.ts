@@ -1,7 +1,7 @@
 import { Keyboard } from "grammy/mod.ts";
-import { getUserDetails, updateBalance } from "../../db.ts";
-import { MyContext, MyConversation } from "../../bot.ts";
-import { getServiceRate,isNumber, orderService } from "../../Api/mod.ts";
+import { getUserDetails, updateBalance } from "../../database/users.ts";
+import { MyContext, MyConversation } from "types";
+import { isNumber, orderService } from "../../Api/mod.ts";
 import config from "../../env.ts";
 const myKeyboard = new Keyboard()
   .text("💰 Account")

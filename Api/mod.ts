@@ -1,4 +1,4 @@
-import config from "../env.ts";
+import config from "env";
 // deno-lint-ignore ban-types
 export async function orderService(data: Object) {
   const initials = {
