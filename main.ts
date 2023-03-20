@@ -1,4 +1,4 @@
-import config from "./env.ts";
+import config from "env";
 import { Bot, GrammyError, HttpError, session , webhookCallback} from "grammy/mod.ts";
 import { run } from "grammy_runner"
 import { serve } from "server";
@@ -76,7 +76,6 @@ bot.catch((err) => {
     console.error("Unknown Error :", e);
   }
 });
-console.info(`@${bot.botInfo.username} Has Started`);
 if (Deno.args[0] == "--polling") {
   console.info(`Started as @${bot.botInfo.username} on long polling.`);
   const runner = run(bot, undefined)
