@@ -1,6 +1,8 @@
 import config from "./env.ts";
-import { Bot, GrammyError, HttpError, session } from "grammy/mod.ts";
-import { MyContext } from "./core/types.ts";
+import { Bot, GrammyError, HttpError, session , webhookCallback} from "grammy/mod.ts";
+import { run } from "grammy_runner"
+import { serve } from "server";
+import { MyContext } from "types";
 import {
   autoView,
   members,
@@ -28,7 +30,8 @@ import { hydrate } from "hydrate";
 import { parseMode } from "parse-mode";
 import { conversations, createConversation } from "conversations";
 
-export const bot = new Bot<MyContext>(config.BOT_TOKEN);
+const bot = new Bot<MyContext>(config.BOT_TOKEN);
+await bot.init();
 const cnvs = [
   autoView,
   PostViews,
@@ -73,5 +76,33 @@ bot.catch((err) => {
     console.error("Unknown Error :", e);
   }
 });
-await bot.init();
 console.info(`@${bot.botInfo.username} Has Started`);
+if (Deno.args[0] == "--polling") {
+  console.info(`Started as @${bot.botInfo.username} on long polling.`);
+  const runner = run(bot, undefined)
+  const stopRunner = () => runner.isRunning() && runner.stop();
+  Deno.addSignalListener("SIGINT", stopRunner);
+  Deno.addSignalListener(
+    Deno.build.os != "windows" ? "SIGTERM" : "SIGINT",
+    () => stopRunner,
+  );
+} else {
+  console.info(`Started as @${bot.botInfo.username} on webhooks.`);
+
+  const handleUpdate = webhookCallback(bot, "std/http");
+  serve(async (req) => {
+    if (req.method === "POST") {
+      const url = new URL(req.url);
+      if (url.pathname.slice(1) === bot.token) {
+        try {
+          return await handleUpdate(req);
+        } catch (err) {
+          console.error(err);
+        }
+      }
+    }
+    return new Response("");
+  });
+}
+
+export default bot;
