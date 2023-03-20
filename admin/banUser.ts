@@ -1,5 +1,5 @@
-import { updateBan } from "../db.ts";
-import { MyContext, MyConversation } from "../bot.ts";
+import { updateBan } from "../database/users.ts";
+import { MyContext, MyConversation } from "types";
 
 export async function banUser(conversation: MyConversation, ctx: MyContext) {
   if (!ctx.from) {

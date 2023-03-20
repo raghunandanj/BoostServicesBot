@@ -1,5 +1,5 @@
-import { getUserDetails, updateBalance, updateDeposit } from "../db.ts";
-import { MyContext, MyConversation } from "../bot.ts";
+import { getUserDetails, updateBalance, updateDeposit } from "../database/users.ts";
+import { MyContext, MyConversation } from "types";
 
 export async function addBalance(conversation: MyConversation, ctx: MyContext) {
   if (!ctx.from) {

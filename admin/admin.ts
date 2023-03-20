@@ -1,6 +1,6 @@
 import { Composer, InlineKeyboard } from "grammy/mod.ts";
-import { MyContext } from "../bot.ts";
-import { countUsers } from "../db.ts";
+import { countUsers } from "../database/users.ts";
+import { MyContext } from "types";
 const composer = new Composer<MyContext>();
 export default composer;
 const admin = composer.on("msg:text")
