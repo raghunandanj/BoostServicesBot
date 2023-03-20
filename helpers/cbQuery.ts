@@ -19,7 +19,6 @@ const composer = new Composer<MyContext>();
 composer
   .chatType("private")
   .callbackQuery("PaytmDeposit", async (ctx) => {
-    console.info("Here");
     await ctx.deleteMessage();
     await ctx.conversation.enter("paytmDeposit");
   });
@@ -53,7 +52,7 @@ composer
   .chatType("private")
   .callbackQuery("cancelUsageHelp", async (ctx) => {
     await ctx.editMessageText(
-      "<b>Hey User \\! Welcome To Our Bot\n\nGet Help From The Buttons Below</b>",
+      "<b>Hey User \! Welcome To Our Bot\n\nGet Help From The Buttons Below</b>",
       {
         reply_markup: new InlineKeyboard()
           .text("❓ How To Use", "usage-help").row()
@@ -175,8 +174,9 @@ composer
 composer
   .chatType("private")
   .callbackQuery("Others", async (ctx) => {
+    await ctx.deleteMessage();
     await ctx.reply(
-      "<i>⚠️ To Deposit With Paytm OR Any Other Supported Method , Please Contact Our Administrator Using Button Below 👇</i>",
+      "<i>⚠️ To Deposit With Any Other Supported Method , Please Contact Our Administrator Using Button Below 👇</i>",
       {
         reply_markup: new InlineKeyboard()
           .url("ADMINISTATOR", "t.me/Getting09"),
